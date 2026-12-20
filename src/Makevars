@@ -1,0 +1,16 @@
+# Compila o Voila sem internet: as dependencias vem no vendor/ do pacote fonte. O HOME
+# proprio impede que o Go grave cache ou telemetria na pasta do usuario.
+all: voila
+
+voila: voila.tar.gz
+	rm -rf voila-src go-home && mkdir go-home
+	tar -xzf voila.tar.gz
+	version=`sed -n 's/^Config\/voila\/version: //p' ../DESCRIPTION` && \
+	home=`pwd`/go-home && cd voila-src && \
+	env -u GOROOT -u GOENV -u GOPATH -u XDG_CONFIG_HOME HOME="$$home" GOCACHE="$$home/cache" \
+	GOTOOLCHAIN=local GOPROXY=off GOFLAGS=-mod=vendor CGO_ENABLED=0 GOAMD64=v4 \
+	go build -p 2 -trimpath -buildvcs=false \
+	-ldflags "-s -w -X main.version=$$version" -o ../voila ./cmd/voila
+	rm -rf voila-src go-home
+
+.PHONY: all

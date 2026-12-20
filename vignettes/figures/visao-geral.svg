@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1000 484" width="1000" height="484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="visao-geral-title visao-geral-desc">
+<title id="visao-geral-title">Do targets à página do Voilà</title>
+<desc id="visao-geral-desc">O pipeline grava o store, o log e a telemetria; o agente, iniciado pelo voilatargets, lê essas fontes, guarda na fila e envia ao servidor, que atualiza a página.</desc>
+<defs><marker id="visao-geral-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#566070"/></marker><marker id="visao-geral-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"/></marker></defs>
+<rect width="1000" height="484" fill="#f4f5f7"/>
+<polygon points="0,4 180,4 192,18 180,32 0,32" fill="#151b26"/>
+<text x="96" y="22" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">PIPELINE R</text>
+<polygon points="192,4 372,4 384,18 372,32 192,32 204,18" fill="#34405a"/>
+<text x="288" y="22" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">FONTES EM DISCO</text>
+<polygon points="384,4 564,4 576,18 564,32 384,32 396,18" fill="#151b26"/>
+<text x="480" y="22" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">AGENTE</text>
+<polygon points="576,4 756,4 768,18 756,32 576,32 588,18" fill="#34405a"/>
+<text x="672" y="22" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SERVIDOR</text>
+<polygon points="768,4 964,4 964,32 768,32 780,18" fill="#151b26"/>
+<text x="866" y="22" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">PÁGINA</text>
+<rect x="4" y="40" width="184" height="336" rx="6" fill="rgba(21,27,38,0.03)" stroke="rgba(21,27,38,0.3)" stroke-width="1" stroke-dasharray="6,3"/>
+<rect x="196" y="40" width="768" height="336" rx="8" fill="rgba(21,27,38,0.03)" stroke="rgba(21,27,38,0.22)" stroke-width="1.2"/>
+<path d="M184,74 H207" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M184,172 H211" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M184,260 H211" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M364,160 H403" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#visao-geral-accent)"/>
+<path d="M364,280 H376 Q384,280 384,272 V188 Q384,180 392,180 H403" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#visao-geral-accent)"/>
+<path d="M556,160 H595" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#visao-geral-accent)"/>
+<path d="M748,160 H789" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M460,200 V239" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M500,240 V201" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<path d="M480,96 V119" fill="none" stroke="#566070" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#visao-geral-arrow)"/>
+<path d="M672,96 V119" fill="none" stroke="#566070" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#visao-geral-arrow)"/>
+<rect x="208" y="52" width="744" height="44" rx="4" fill="#e9ebf0" stroke="rgba(21,27,38,0.22)" stroke-width="1"/>
+<text x="580" y="71" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">voilatargets</text>
+<text x="580" y="87" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">valida a configuração · monta o plano · sobe o servidor e o agente</text>
+<rect x="8" y="60" width="176" height="64" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="96" y="89" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">_targets.R</text><text x="96" y="106" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">targets declarados</text>
+<rect x="8" y="140" width="176" height="64" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="96" y="169" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">tar_make()</text><text x="96" y="186" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">roda os passos</text>
+<rect x="8" y="220" width="176" height="64" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="96" y="249" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Workers do crew</text><text x="96" y="266" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">um processo cada</text>
+<rect x="212" y="120" width="152" height="80" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="288" y="157" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Store</text><text x="288" y="174" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">estado dos passos</text>
+<rect x="212" y="240" width="152" height="80" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="288" y="277" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Log e telemetria</text><text x="288" y="294" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">logger · autometric</text>
+<rect x="404" y="120" width="152" height="80" rx="6" fill="#e5edfd" stroke="#2563eb" stroke-width="1.4"/><text x="480" y="150" fill="#2563eb" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">voila agent</text><text x="480" y="167" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">lê, enfileira</text><text x="480" y="181" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">e envia</text>
+<rect x="404" y="240" width="152" height="80" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="480" y="277" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Fila local</text><text x="480" y="294" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">spool.jsonl</text>
+<rect x="596" y="120" width="152" height="80" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="672" y="150" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">voila serve</text><text x="672" y="167" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">API /v1</text><text x="672" y="181" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">e histórico</text>
+<rect x="790" y="120" width="152" height="80" rx="6" fill="#ffffff" stroke="rgba(21,27,38,0.32)" stroke-width="1"/><text x="866" y="150" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Página</text><text x="866" y="167" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">atualizada</text><text x="866" y="181" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">por SSE</text>
+<text x="600" y="268" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="start">O servidor e a página podem ficar em outra máquina.</text>
+<text x="600" y="286" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="start">A fila guarda tudo enquanto ele não responde.</text>
+<text x="212" y="362" fill="#566070" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="start" letter-spacing="0.1em">VOILÀ E VOILATARGETS</text>
+<text x="16" y="362" fill="#566070" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="start" letter-spacing="0.1em">SEU PROJETO</text>
+<rect x="4" y="388" width="960" height="40" rx="6" fill="#e9ebf0" stroke="rgba(21,27,38,0.22)" stroke-width="1"/>
+<text x="484" y="405" fill="#151b26" font-size="13" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Segurança</text>
+<text x="484" y="420" fill="#566070" font-size="10.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">segredo em token_file e TLS quando o servidor está em outra máquina</text>
+<polygon points="972,40 1000,40 1000,220 986,232 972,220" fill="#151b26"/>
+<polygon points="972,232 986,244 1000,232 1000,428 972,428" fill="#34405a"/>
+<text x="986" y="136" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em" transform="rotate(-90 986 136)">ORQUESTRAÇÃO</text>
+<text x="986" y="336" fill="#ffffff" font-size="10" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em" transform="rotate(-90 986 336)">SEGURANÇA</text>
+<line x1="16" y1="444" x2="984" y2="444" stroke="rgba(21,27,38,0.14)"/>
+<path d="M16,464 H48" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#visao-geral-accent)"/>
+<text x="56" y="468" fill="#566070" font-size="11" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="start">caminho dos registros</text>
+<path d="M216,464 H248" fill="none" stroke="#566070" stroke-width="1.2" marker-end="url(#visao-geral-arrow)"/>
+<text x="256" y="468" fill="#566070" font-size="11" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="start">leitura e gravação</text>
+<path d="M396,464 H428" fill="none" stroke="#566070" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#visao-geral-arrow)"/>
+<text x="436" y="468" fill="#566070" font-size="11" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="start">início do processo</text>
+</svg>
