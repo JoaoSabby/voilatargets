@@ -4,10 +4,6 @@ Pacote R que liga um pipeline do [targets](https://docs.ropensci.org/targets/) a
 painel [Voilà](https://github.com/JoaoSabby/voila). O pipeline não muda: um agente à
 parte lê o store, o log e a telemetria e envia o andamento ao servidor.
 
-> **Situação:** o pacote traz o Voilà 1.1.0. A API de entrada e o agente chegam no
-> Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o pipeline roda
-> normalmente.
-
 ## Instalação
 
 Precisa de Linux e do [Go](https://go.dev/dl/) 1.26 ou mais novo. O Voilà é compilado na
@@ -49,5 +45,5 @@ agente antes do fim.
 ## Atualizar o Voilà que vai no pacote
 
 ```bash
-tools/update_voila.sh v1.1.0 ../voila
+tools/update_voila.sh v1.2.0 ../voila
 ```

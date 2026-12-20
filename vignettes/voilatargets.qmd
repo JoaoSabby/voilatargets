@@ -23,15 +23,6 @@ O `voilatargets` liga um pipeline do `targets` ao painel Voilà. Ele não muda o
 pipeline: monta o plano de passos, garante o servidor e sobe um agente. O agente é
 outro processo, que lê o que o pipeline já grava em disco e envia ao servidor.
 
-::: {.callout-important}
-## Situação da versão 0.2.0
-
-O pacote traz o Voilà 1.1.0. A API de entrada (`/v1/`) e o comando `voila agent`
-chegam no Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
-pipeline roda normalmente. O que esta página diz sobre o agente e o servidor
-descreve o contrato definido para a 1.2.0.
-:::
-
 ## Visão geral
 
 ![Do pipeline à página. Em azul, o caminho dos registros.](figures/visao-geral.svg){fig-alt="O pipeline grava o store, o log e a telemetria. O agente, iniciado pelo voilatargets, lê essas fontes, guarda na fila e envia ao servidor, que atualiza a página."}

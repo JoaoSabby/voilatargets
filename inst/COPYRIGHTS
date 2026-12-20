@@ -5,7 +5,6 @@ Voila (MIT), Joao B. G. de Brito: voila-src/LICENSE
 
 Bibliotecas Go em voila-src/vendor/:
 - github.com/andybalholm/brotli (MIT), The Brotli Authors
-- github.com/fsnotify/fsnotify (BSD-3-Clause), The Go Authors e fsnotify Authors
 - github.com/google/uuid (BSD-3-Clause), Google Inc.
 - github.com/klauspost/compress (BSD-3-Clause, Apache-2.0 e MIT), The Go Authors e Klaus Post
 - github.com/parquet-go/bitpack (Apache-2.0), parquet-go

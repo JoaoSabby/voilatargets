@@ -1,3 +1,8 @@
+# voilatargets 0.2.1
+
+* Traz o Voilà 1.2.0, com a API de entrada (`/v1/`) e o comando `voila agent`:
+  `tar_voila_start()` passa a acompanhar o pipeline.
+
 # voilatargets 0.2.0
 
 * A instalação lê as instruções da CPU e compila o Voilà com `GOAMD64=v4`, `v3` ou
