@@ -75,7 +75,7 @@ local_server <- function(responses, env = parent.frame()) {
   )
   withr::defer(server$kill(), envir = env)
   url <- paste0("http://127.0.0.1:", port)
-  purrr::detect(seq_len(100L), function(attempt) {
+  Find(x = seq_len(100L), f = function(attempt) {
     Sys.sleep(0.1)
     !is.na(tar_voila_server_get(local_config(url = url), "/")$status)
   })

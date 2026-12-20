@@ -10,8 +10,9 @@ parte lê o store, o log e a telemetria e envia o andamento ao servidor.
 
 ## Instalação
 
-Precisa de Linux x86-64 com AVX-512 e do [Go](https://go.dev/dl/) 1.26 ou mais novo. O
-Voilà é compilado na instalação com `GOAMD64=v4`, sem acessar a internet.
+Precisa de Linux e do [Go](https://go.dev/dl/) 1.26 ou mais novo. O Voilà é compilado na
+instalação, sem acessar a internet, e usa AVX-512 ou AVX2 quando a CPU tem. Instale na
+máquina em que o painel vai rodar: o binário não abre em uma CPU mais antiga.
 
 ```r
 pak::pak("JoaoSabby/voilatargets")

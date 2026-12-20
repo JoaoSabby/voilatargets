@@ -10,6 +10,7 @@
 ^air\.toml$
 ^tools/update_voila\.sh$
 ^src/voila$
+^src/Makevars$
 ^src/voila-src$
 ^src/go-home$
 ^vignettes/\.quarto$

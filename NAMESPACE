@@ -42,14 +42,6 @@ importFrom(jsonlite,
   write_json
 )
 importFrom(processx,process)
-importFrom(purrr,
-  detect,
-  every,
-  map,
-  map_chr,
-  map_lgl,
-  pmap
-)
 importFrom(rlang,
   "%||%",
   caller_env,

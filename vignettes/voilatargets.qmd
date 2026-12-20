@@ -52,8 +52,11 @@ fila e envia quando ele voltar.
 
 ![Os cinco passos de uso.](figures/passos-de-uso.svg){fig-alt="Instalar, configurar com tar_voila_config_set, iniciar com tar_voila_start, rodar o tar_make e conferir com tar_voila_status."}
 
-A instalação precisa de Linux x86-64 com AVX-512 e do Go 1.26 ou mais novo. O Voilà é
-compilado nesse momento, sem acessar a internet.
+A instalação precisa de Linux e do Go 1.26 ou mais novo. O Voilà é compilado nesse
+momento, sem acessar a internet. O `configure` lê as instruções da CPU em `/proc/cpuinfo`
+e escolhe o nível do `GOAMD64`: `v4` com AVX-512, `v3` com AVX2 e `v1` nas demais. O
+binário não abre em uma CPU abaixo do nível com que foi compilado, então instale na
+máquina em que ele vai rodar.
 
 ```r
 pak::pak("JoaoSabby/voilatargets")
@@ -199,9 +202,9 @@ Arquivos que o acompanhamento grava:
 | Caminho | Conteúdo |
 | :--- | :--- |
 | `R/` | Uma função ou classe por arquivo, com o mesmo nome |
-| `configure` | Confere o Linux, o AVX-512 e a versão do Go |
+| `configure` | Confere o Linux e o Go e escolhe o nível de CPU (`GOAMD64`) |
 | `src/voila.tar.gz` | Código Go do Voilà de uma versão fixa, com as dependências |
-| `src/Makevars`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
+| `src/Makevars.in`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
 | `inst/rstudio/voila_serve.R` | Script do job do RStudio |
 | `tools/update_voila.sh` | Troca a versão do Voilà que vai no pacote (só no repositório) |
 | `tests/testthat/` | Testes, um arquivo por função testada |

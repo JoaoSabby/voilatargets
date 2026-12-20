@@ -1,10 +1,10 @@
 # o plano repete o pipeline do examples/targets
 
     Code
-      cat(purrr::map_chr(steps, function(step) {
+      cat(vapply(steps, function(step) {
         paste(step$STEP, step$OPERATION, step$PHASE, step$STAGE, toString(sort(step$
           DEPENDS)), sep = " | ")
-      }), sep = "\n")
+      }, ""), sep = "\n")
     Output
       cleanedWork | CleanWorkFiles |  |  | publishedProfile, publishedSales
       enrichedSales | EnrichSales |  |  | rawCustomers, validatedSales

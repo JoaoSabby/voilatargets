@@ -6,7 +6,6 @@
 #'   Chama `tar_voila_server_get()` e `tar_voila_server_launch()`.
 #' @param config Objeto `tar_voila_config`.
 #' @returns `TRUE` quando o agente pode ser iniciado; `FALSE` quando o servidor recusa.
-#' @importFrom purrr detect
 #' @importFrom cli cli_alert_success cli_alert_danger
 #' @importFrom rlang %||%
 #' @noRd
@@ -20,7 +19,7 @@ tar_voila_server_up <- function(config) {
     tar_voila_server_launch(config)
 
     # Espera a primeira resposta, em ate 50 tentativas
-    detect(seq_len(50L), function(attempt) {
+    Find(x = seq_len(50L), f = function(attempt) {
       Sys.sleep(0.2)
       is_up <- !is.na(tar_voila_server_get(config, "/v1/health")$status)
       return(is_up)

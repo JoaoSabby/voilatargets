@@ -3,7 +3,7 @@ test_that("o servidor sobe com o host e a porta do endereco", {
   file_args <- withr::local_tempfile()
   local_binary(paste0("echo \"$@\" > ", file_args))
   tar_voila_server_launch(local_config(url = "http://localhost:9123"))
-  purrr::detect(seq_len(50L), function(attempt) {
+  Find(x = seq_len(50L), f = function(attempt) {
     Sys.sleep(0.1)
     file.exists(file_args) && length(readLines(file_args)) > 0L
   })

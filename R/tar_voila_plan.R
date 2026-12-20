@@ -10,7 +10,6 @@
 #' @returns Objeto S7 `tar_voila_plan`.
 #' @importFrom S7 new_class new_property class_character class_integer class_list
 #' @importFrom S7 S7_inherits
-#' @importFrom purrr every map map_chr
 #' @noRd
 tar_voila_plan <- new_class(
   name = "tar_voila_plan",
@@ -28,14 +27,14 @@ tar_voila_plan <- new_class(
   validator = function(self) {
     ## Os passos precisam existir e ter a classe certa antes das outras regras
     is_step_list <- length(self@STEPS) > 0L &&
-      every(self@STEPS, function(step) S7_inherits(step, tar_voila_step))
+      all(vapply(self@STEPS, S7_inherits, logical(1L), class = tar_voila_step))
     if (!is_step_list) {
       return("o plano deve ter ao menos um passo")
     }
 
     ## Separa os nomes e as dependencias dos passos
-    step_names <- map_chr(self@STEPS, function(step) step@STEP)
-    step_depends <- unlist(map(self@STEPS, function(step) step@DEPENDS))
+    step_names <- vapply(self@STEPS, function(step) step@STEP, character(1L))
+    step_depends <- unlist(lapply(self@STEPS, function(step) step@DEPENDS))
     repeated_names <- toString(unique(step_names[duplicated(step_names)]))
     missing_names <- toString(setdiff(step_depends, step_names))
 

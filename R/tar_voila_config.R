@@ -7,7 +7,6 @@
 #' @importFrom S7 new_class new_union class_character class_list method<- props
 #' @importFrom S7 methods_register
 #' @importFrom rlang is_named is_string %||%
-#' @importFrom purrr every map_chr map_lgl
 #' @importFrom cli cli_rule cli_dl
 #' @noRd
 tar_voila_config <- new_class(
@@ -34,7 +33,7 @@ tar_voila_config <- new_class(
       crew_log_dir = self@crew_log_dir
     )
     path_values <- c(list(store = self@store), path_values[lengths(path_values) > 0L])
-    is_path_broken <- !map_lgl(path_values, tar_voila_is_path_ready)
+    is_path_broken <- !vapply(path_values, tar_voila_is_path_ready, logical(1L))
     path_messages <- paste0(
       "`",
       names(path_values),
@@ -44,7 +43,7 @@ tar_voila_config <- new_class(
     ## Confere os outros parametros, na mesma ordem das mensagens
     # Fases: lista nomeada de textos, ou vazia
     is_phases_ready <- length(self@phases) == 0L ||
-      (is_named(self@phases) && every(self@phases, is.character))
+      (is_named(self@phases) && all(vapply(self@phases, is.character, logical(1L))))
 
     # Endereco http ou https
     is_url_ready <- tar_voila_is_text(self@url) && grepl("^https?://[^/]+", self@url)
@@ -88,7 +87,7 @@ method(print, tar_voila_config) <- function(x, ...) {
   ## Monta um texto por propriedade; fonte desligada aparece como "desligado"
   config_fields <- props(x)
   config_fields$phases <- toString(names(config_fields$phases))
-  config_text <- map_chr(config_fields, function(value) value %||% "desligado")
+  config_text <- vapply(config_fields, function(value) value %||% "desligado", character(1L))
 
   ## Escreve no console, com o valor protegido da interpolacao do cli
   cli_rule(left = "Configura\u00e7\u00e3o do Voil\u00e0")

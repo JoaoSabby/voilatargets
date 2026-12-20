@@ -11,19 +11,23 @@ test_that("o plano repete o pipeline do examples/targets", {
   plan <- tar_voila_plan_build(config)
 
   expect_equal(plan@WORKERS, 3L)
-  names(plan@STEPS) <- purrr::map_chr(plan@STEPS, function(step) step@STEP)
-  steps <- purrr::map(plan@STEPS, S7::props)[order(names(plan@STEPS))]
+  names(plan@STEPS) <- vapply(plan@STEPS, function(step) step@STEP, "")
+  steps <- lapply(plan@STEPS, S7::props)[order(names(plan@STEPS))]
   expect_snapshot(cat(
-    purrr::map_chr(steps, function(step) {
-      paste(
-        step$STEP,
-        step$OPERATION,
-        step$PHASE,
-        step$STAGE,
-        toString(sort(step$DEPENDS)),
-        sep = " | "
-      )
-    }),
+    vapply(
+      steps,
+      function(step) {
+        paste(
+          step$STEP,
+          step$OPERATION,
+          step$PHASE,
+          step$STAGE,
+          toString(sort(step$DEPENDS)),
+          sep = " | "
+        )
+      },
+      ""
+    ),
     sep = "\n"
   ))
 
@@ -36,4 +40,14 @@ test_that("pipeline sem _targets.R interrompe com mensagem clara", {
   config <- local_config()
   withr::local_dir(withr::local_tempdir())
   expect_error(tar_voila_plan_build(config), "ler os targets do pipeline")
+})
+
+test_that("um target sozinho e sem descricao vira um plano de um passo", {
+  local_voila()
+  path_pipeline <- withr::local_tempdir()
+  writeLines("list(targets::tar_target(a, 1))", file.path(path_pipeline, "_targets.R"))
+  config <- local_config()
+  withr::local_dir(path_pipeline)
+  plan <- tar_voila_plan_build(config)
+  expect_equal(plan@STEPS, list(tar_voila_step(STEP = "a")))
 })

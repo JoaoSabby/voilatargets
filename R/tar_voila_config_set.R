@@ -93,7 +93,6 @@
 #' tar_voila_config_get()
 #'
 #' @importFrom cli cli_abort
-#' @importFrom purrr map
 #' @importFrom rlang current_env exec try_fetch
 #' @importFrom S7 props
 #' @export
@@ -127,7 +126,7 @@ tar_voila_config_set <- function(
   ## Ajusta os caminhos e o endereco
   # Caminhos absolutos, porque o agente roda em outro processo
   path_names <- c("store", "log_file", "telemetry_dir", "crew_log_dir", "token_file")
-  config_values[path_names] <- map(config_values[path_names], tar_voila_path_absolute)
+  config_values[path_names] <- lapply(config_values[path_names], tar_voila_path_absolute)
 
   # Endereco sem a barra final, para juntar com as rotas
   if (tar_voila_is_text(config_values$url)) {
