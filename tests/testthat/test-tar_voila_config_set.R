@@ -19,9 +19,9 @@ test_that("uma chamada nova troca so o que foi informado", {
   local_voila()
   path_log <- withr::local_tempfile()
   local_config(tar_voila_logger_file = path_log, phases = list(Carga = "a", Fim = "b"))
-  config <- tar_voila_config_set(pipeline = "clientes", phases = list(Carga = "c"))
-  expect_equal(config@pipeline, "clientes")
-  expect_equal(config@run, "r1")
+  config <- tar_voila_config_set(tar_voila_pipeline_name = "clientes", phases = list(Carga = "c"))
+  expect_equal(config@tar_voila_pipeline_name, "clientes")
+  expect_equal(config@tar_voila_run_id, "r1")
   expect_equal(basename(config@tar_voila_logger_file), basename(path_log))
   expect_equal(config@phases, list(Carga = "c"))
 
@@ -35,8 +35,8 @@ test_that("os caminhos ficam absolutos, inclusive o store que ainda nao existe",
   withr::local_dir(path_project)
   config <- tar_voila_config_set(
     tar_voila_targets_store = "_targets",
-    run = "r1",
-    pipeline = "vendas"
+    tar_voila_run_id = "r1",
+    tar_voila_pipeline_name = "vendas"
   )
   expect_equal(config@tar_voila_targets_store, file.path(path_project, "_targets"))
 })
@@ -48,9 +48,9 @@ test_that("valores invalidos interrompem e mantem a configuracao anterior", {
   expect_snapshot(error = TRUE, {
     tar_voila_config_set(tar_voila_targets_store = "/nao/existe/_targets")
     tar_voila_config_set(tar_voila_logger_file = "/nao/existe/vendas.log", url = "servidor:80")
-    tar_voila_config_set(phases = list("a"), server = "docker", detail = NA)
+    tar_voila_config_set(phases = list("a"), server = "docker")
     tar_voila_config_set(token_file = "/nao/existe")
-    tar_voila_config_set(run = 1)
+    tar_voila_config_set(tar_voila_run_id = 1)
   })
   expect_equal(tar_voila_config_get()@url, "http://127.0.0.1:8080")
 })
@@ -63,14 +63,14 @@ test_that("server = rstudio para fora do RStudio", {
   expect_equal(local_config(server = "rstudio")@server, "rstudio")
 })
 
-test_that("pipeline e detail aceitam ate 30 caracteres, com ou sem acento", {
+test_that("o nome do pipeline aceita ate 30 caracteres, com ou sem acento", {
   local_voila()
   text_limit <- strrep("\u00e3", 30L)
-  config <- local_config(detail = text_limit)
-  config <- tar_voila_config_set(pipeline = text_limit)
-  expect_equal(c(config@pipeline, config@detail), c(text_limit, text_limit))
+  local_config()
+  config <- tar_voila_config_set(tar_voila_pipeline_name = text_limit)
+  expect_equal(config@tar_voila_pipeline_name, text_limit)
   expect_snapshot(
     error = TRUE,
-    tar_voila_config_set(pipeline = strrep("a", 31L), detail = strrep("b", 31L))
+    tar_voila_config_set(tar_voila_pipeline_name = strrep("a", 31L))
   )
 })

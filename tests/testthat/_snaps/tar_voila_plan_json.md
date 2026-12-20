@@ -9,7 +9,6 @@
         "RUN": "r1",
         "PROCESS": "",
         "PIPELINE": "vendas",
-        "DETAIL": "",
         "WORKERS": 1,
         "STEPS": [
           {

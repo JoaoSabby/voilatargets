@@ -4,7 +4,7 @@
 #'   aqui existe para falhar antes do `tar_make()`.
 #' @param PLAN_ID UUID versão 4 do plano.
 #' @param PLAN_VERSION Versão do formato do plano.
-#' @param RUN,PROCESS,PIPELINE,DETAIL Identificação da execução.
+#' @param RUN,PROCESS,PIPELINE Identificação da execução.
 #' @param WORKERS Quantidade de workers do crew.
 #' @param STEPS Lista de `tar_voila_step`.
 #' @returns Objeto S7 `tar_voila_plan`.
@@ -20,7 +20,6 @@ tar_voila_plan <- new_class(
     RUN = class_character,
     PROCESS = new_property(class_character, default = ""),
     PIPELINE = class_character,
-    DETAIL = new_property(class_character, default = ""),
     WORKERS = new_property(class_integer, default = 1L),
     STEPS = class_list
   ),

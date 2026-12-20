@@ -7,8 +7,8 @@ test_that("a configuracao e mostrada em linhas curtas", {
   local_voila()
   tar_voila_config_set(
     tar_voila_targets_store = "/tmp",
-    run = "r1",
-    pipeline = "vendas {1 + 1}",
+    tar_voila_run_id = "r1",
+    tar_voila_pipeline_name = "vendas {1 + 1}",
     phases = list(Carga = "a", Fim = "b")
   )
   expect_snapshot(tar_voila_config_get())

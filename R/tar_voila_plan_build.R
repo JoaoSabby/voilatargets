@@ -55,9 +55,8 @@ tar_voila_plan_build <- function(config, call = caller_env()) {
   plan <- try_fetch(
     tar_voila_plan(
       PLAN_ID = UUIDgenerate(use.time = FALSE),
-      RUN = config@run,
-      PIPELINE = config@pipeline,
-      DETAIL = config@detail,
+      RUN = config@tar_voila_run_id,
+      PIPELINE = config@tar_voila_pipeline_name,
       WORKERS = pipeline$workers,
       STEPS = .mapply(tar_voila_step, step_fields, NULL)
     ),

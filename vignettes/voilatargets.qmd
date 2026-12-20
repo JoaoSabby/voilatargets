@@ -74,9 +74,8 @@ tar_voila_config_set(
   tar_voila_targets_crew_log_dir = "/dados/logs/crew",
   tar_voila_logger_file = "/dados/logs/vendas.log",
   tar_voila_autometric_dir = "/dados/telemetria",
-  run = "20261220T080000",
-  pipeline = "vendas",
-  detail = "loja 12",
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas",
   phases = list(
     Carga = c("raw_sales", "loaded_sales"),
     Publicacao = "published_sales"
@@ -90,28 +89,31 @@ tar_make()
 ```
 
 Em uma execução com várias unidades, troque só o que muda e inicie de novo. As
-unidades com o mesmo `run` aparecem juntas na página.
+unidades com o mesmo `tar_voila_run_id` aparecem juntas na página.
 
 ```{r}
 # Unidade seguinte da mesma execucao
-tar_voila_config_set(tar_voila_targets_store = "_targets_clientes", pipeline = "clientes")
+tar_voila_config_set(
+  tar_voila_targets_store = "_targets_clientes",
+  tar_voila_pipeline_name = "clientes"
+)
 tar_voila_start()
 tar_make(store = "_targets_clientes")
 ```
 
-### Para que servem `run`, `pipeline` e `detail`
+### Como identificar a execução
 
 | Parâmetro | Para que serve | Onde aparece no Voilà |
 | :--- | :--- | :--- |
-| `run` | ID de agrupamento: junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
-| `pipeline` | Diz qual pipeline ou unidade está rodando | Título no topo da página e lista de processados |
-| `detail` | Diferencia unidades com o mesmo `pipeline` | Ao lado do título e na lista de processados |
+| `tar_voila_run_id` | ID de agrupamento: junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
+| `tar_voila_pipeline_name` | Diz qual pipeline ou unidade está rodando | Título no topo da página e lista de processados |
 
-`pipeline` e `detail` aceitam até 30 caracteres cada, para o topo da página caber em uma
-tela de 1280 pixels de largura.
+**Utilize um conjunto de run + pipeline único por execução.** Os dois formam a chave do
+histórico, e repetir o conjunto substitui o registro anterior. Unidades da mesma execução
+precisam de nomes diferentes, como `"vendas loja 12"` e `"vendas loja 13"`.
 
-O histórico guarda um arquivo por unidade, em `<run>/<pipeline>_<detail>.json`. Repetir
-os três valores substitui o registro anterior.
+O nome aceita até 30 caracteres, para o topo da página caber em uma tela de 1280 pixels de
+largura.
 
 ### Onde o servidor roda
 
@@ -205,7 +207,7 @@ Arquivos que o acompanhamento grava:
 
 | Classe | Guarda | Recusa |
 | :--- | :--- | :--- |
-| `tar_voila_config` | Parâmetros e caminhos | Caminho impossível, `run` ou `pipeline` vazio, `url` inválida |
+| `tar_voila_config` | Parâmetros e caminhos | Caminho impossível, `tar_voila_run_id` ou `tar_voila_pipeline_name` vazio, `url` inválida |
 | `tar_voila_step` | Um passo do plano | Passo sem nome |
 | `tar_voila_plan` | O plano inteiro | Passos repetidos ou dependência fora do plano |
 | `tar_voila_session` | Configuração, plano e processo do agente | Agente parado |

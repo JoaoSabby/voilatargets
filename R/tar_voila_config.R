@@ -7,7 +7,7 @@
 #' @returns Objeto S7 `tar_voila_config`.
 #' @importFrom S7 new_class new_union class_character class_list method<- props
 #' @importFrom S7 methods_register
-#' @importFrom rlang is_named is_string %||%
+#' @importFrom rlang is_named %||%
 #' @importFrom cli cli_rule cli_dl
 #' @noRd
 tar_voila_config <- new_class(
@@ -18,9 +18,8 @@ tar_voila_config <- new_class(
     tar_voila_targets_crew_log_dir = new_union(NULL, class_character),
     tar_voila_logger_file = new_union(NULL, class_character),
     tar_voila_autometric_dir = new_union(NULL, class_character),
-    run = class_character,
-    pipeline = class_character,
-    detail = class_character,
+    tar_voila_run_id = class_character,
+    tar_voila_pipeline_name = class_character,
     phases = class_list,
     url = class_character,
     server = class_character,
@@ -45,9 +44,9 @@ tar_voila_config <- new_class(
     )
 
     ## Confere os outros parametros, na mesma ordem das mensagens
-    # Nome e detalhe: ate 30 caracteres, que cabem no topo da pagina em uma tela de 1280
-    is_pipeline_ready <- tar_voila_is_text(self@pipeline) && nchar(self@pipeline) <= 30L
-    is_detail_ready <- is_string(self@detail) && nchar(self@detail) <= 30L
+    # Nome: ate 30 caracteres, que cabem no topo da pagina em uma tela de 1280
+    is_pipeline_ready <- tar_voila_is_text(self@tar_voila_pipeline_name) &&
+      nchar(self@tar_voila_pipeline_name) <= 30L
 
     # Fases: lista nomeada de textos, ou vazia
     is_phases_ready <- length(self@phases) == 0L ||
@@ -66,18 +65,16 @@ tar_voila_config <- new_class(
 
     # Resultado e mensagem de cada regra
     is_value_broken <- !c(
-      tar_voila_is_text(self@run),
+      tar_voila_is_text(self@tar_voila_run_id),
       is_pipeline_ready,
-      is_detail_ready,
       is_phases_ready,
       is_url_ready,
       is_server_ready,
       is_token_ready
     )
     value_messages <- c(
-      "`run` deve ser um texto preenchido",
-      "`pipeline` deve ser um texto preenchido, com at\u00e9 30 caracteres",
-      "`detail` deve ser um texto com at\u00e9 30 caracteres",
+      "`tar_voila_run_id` deve ser um texto preenchido",
+      "`tar_voila_pipeline_name` deve ser um texto preenchido, com at\u00e9 30 caracteres",
       "`phases` deve ser uma lista nomeada com os nomes dos targets de cada fase",
       "`url` deve come\u00e7ar com http:// ou https://",
       "`server` deve ser \"process\" ou \"rstudio\"",

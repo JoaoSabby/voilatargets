@@ -29,14 +29,16 @@ tar_voila_config_set(
   tar_voila_targets_crew_log_dir = "/dados/logs/crew",
   tar_voila_logger_file = "/dados/logs/vendas.log",
   tar_voila_autometric_dir = "/dados/telemetria",
-  run = "20261220T080000",
-  pipeline = "vendas",
-  detail = "loja 12"
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas"
 )
 tar_voila_start()
 
 tar_make()
 ```
+
+Utilize um conjunto de run + pipeline único por execução: repetir o conjunto substitui o
+registro anterior no histórico do Voilà.
 
 `tar_voila_status()` mostra o agente, a fila e os passos. `tar_voila_stop()` encerra o
 agente antes do fim.

@@ -13,7 +13,12 @@ local_voila <- function(env = parent.frame()) {
 # Configuracao valida em uma pasta temporaria
 local_config <- function(..., env = parent.frame()) {
   path_store <- withr::local_tempdir(.local_envir = env)
-  tar_voila_config_set(tar_voila_targets_store = path_store, run = "r1", pipeline = "vendas", ...)
+  tar_voila_config_set(
+    tar_voila_targets_store = path_store,
+    tar_voila_run_id = "r1",
+    tar_voila_pipeline_name = "vendas",
+    ...
+  )
 }
 
 # Plano com um passo

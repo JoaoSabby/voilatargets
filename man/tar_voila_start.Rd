@@ -54,8 +54,8 @@ e o pipeline segue:
 \dontrun{
 tar_voila_config_set(
   tar_voila_targets_store = targets::tar_config_get("store"),
-  run = "20261220T080000",
-  pipeline = "vendas"
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas"
 )
 tar_voila_start()
 targets::tar_make()

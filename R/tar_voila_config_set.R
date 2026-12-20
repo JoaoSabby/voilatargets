@@ -6,9 +6,8 @@
 #'   tar_voila_targets_crew_log_dir,
 #'   tar_voila_logger_file,
 #'   tar_voila_autometric_dir,
-#'   run,
-#'   pipeline,
-#'   detail,
+#'   tar_voila_run_id,
+#'   tar_voila_pipeline_name,
 #'   phases,
 #'   url,
 #'   server,
@@ -21,15 +20,15 @@
 #'
 #' @details
 #' Uma chamada nova troca só os argumentos informados e mantém os outros. Em uma
-#' execução com várias unidades, basta trocar `pipeline` e `detail` entre uma
-#' unidade e outra. `NULL` é um valor: ele desliga a fonte.
+#' execução com várias unidades, basta trocar `tar_voila_pipeline_name`
+#' entre uma unidade e outra. `NULL` é um valor: ele desliga a fonte.
 #'
 #' Um caminho que ainda não existe é aceito quando a pasta acima dele existe,
 #' porque o store, o log e a telemetria são criados pelo próprio pipeline. Os
 #' caminhos são convertidos para absolutos.
 #'
-#' O histórico guarda um arquivo por unidade, em `<run>/<pipeline>_<detail>.json`.
-#' Repetir os três valores substitui o registro anterior.
+#' Utilize um conjunto de run + pipeline único por execução. Os dois formam a chave
+#' do histórico do Voilà, e repetir o conjunto substitui o registro anterior.
 #'
 #' Fluxo: reúne os valores informados, completa com os que já estavam em uso (ou
 #' com os padrões, na primeira chamada), converte os caminhos, confere o modo do
@@ -57,16 +56,15 @@
 #' @param tar_voila_autometric_dir Pasta informada em
 #'   `crew::crew_options_metrics(path)`, com os arquivos do `autometric`. `NULL`
 #'   (padrão) desliga a fonte.
-#' @param run ID de agrupamento: todas as unidades com o mesmo `run` pertencem à
-#'   mesma execução. No Voilà, cada `run` é uma pasta do histórico e aparece na lista
-#'   de pipelines já processados. Use um valor novo a cada execução, em geral a data e
-#'   a hora do início, e repita-o nas unidades dela. Obrigatório na primeira chamada.
-#' @param pipeline Nome do pipeline ou da unidade, com até 30 caracteres. É o título
-#'   no topo da página do Voilà, aparece na lista de processados e começa o nome do
-#'   arquivo do histórico. Obrigatório na primeira chamada.
-#' @param detail Texto livre, com até 30 caracteres, que diferencia unidades com o
-#'   mesmo `pipeline`, como a loja ou a tabela. Aparece ao lado do título e na lista
-#'   de processados e completa o nome do arquivo do histórico. O padrão é vazio.
+#' @param tar_voila_run_id ID de agrupamento: todas as unidades com o mesmo valor
+#'   pertencem à mesma execução. No Voilà, é uma pasta do histórico e aparece na
+#'   lista de pipelines já processados. Em geral é a data e a hora do início.
+#'   Utilize um conjunto de run + pipeline único por execução. Obrigatório na
+#'   primeira chamada.
+#' @param tar_voila_pipeline_name Nome do pipeline ou da unidade, com até 30
+#'   caracteres. É o título no topo da página do Voilà e aparece na lista de
+#'   processados. Unidades da mesma execução precisam de nomes diferentes, como
+#'   `"vendas loja 12"` e `"vendas loja 13"`. Obrigatório na primeira chamada.
 #' @param phases Lista nomeada: cada item é uma fase, com os nomes dos targets
 #'   dela. O padrão é `list()`, sem fases.
 #' @param url Endereço do servidor, com `http://` ou `https://`. O padrão vem da
@@ -92,14 +90,13 @@
 #' # Primeira unidade da execução
 #' tar_voila_config_set(
 #'   tar_voila_targets_store = file.path(tempdir(), "_targets"),
-#'   run = "20261220T080000",
-#'   pipeline = "vendas",
-#'   detail = "loja 12",
+#'   tar_voila_run_id = "20261220T080000",
+#'   tar_voila_pipeline_name = "vendas",
 #'   phases = list(Carga = c("raw_sales", "loaded_sales"))
 #' )
 #'
 #' # Unidade seguinte: só muda o que é diferente
-#' tar_voila_config_set(pipeline = "clientes")
+#' tar_voila_config_set(tar_voila_pipeline_name = "clientes")
 #' tar_voila_config_get()
 #'
 #' @importFrom cli cli_abort
@@ -111,9 +108,8 @@ tar_voila_config_set <- function(
   tar_voila_targets_crew_log_dir,
   tar_voila_logger_file,
   tar_voila_autometric_dir,
-  run,
-  pipeline,
-  detail,
+  tar_voila_run_id,
+  tar_voila_pipeline_name,
   phases,
   url,
   server,
