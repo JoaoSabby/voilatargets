@@ -42,7 +42,7 @@
 #' [tar_voila_start()] sobe o Voilà da forma escolhida em `server`:
 #'
 #' * `"process"`: processo à parte, que continua depois do fim da sessão do R.
-#' * `"rstudio"`: job na aba Background Jobs do RStudio, com a página no Viewer.
+#' * `"rstudio"`: job na aba Background Jobs do RStudio.
 #'   Fora do RStudio, a configuração é recusada.
 #'
 #' Servidor em outra máquina nunca é iniciado pelo pacote.

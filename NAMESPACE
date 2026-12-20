@@ -41,7 +41,10 @@ importFrom(jsonlite,
   validate,
   write_json
 )
-importFrom(processx,process)
+importFrom(processx,
+  process,
+  run
+)
 importFrom(rlang,
   "%||%",
   caller_env,
@@ -49,8 +52,10 @@ importFrom(rlang,
   exec,
   is_call,
   is_installed,
+  is_interactive,
   is_named,
   is_string,
   try_fetch
 )
+importFrom(utils,browseURL)
 importFrom(uuid,UUIDgenerate)

@@ -120,12 +120,32 @@ largura.
 | `url` | `server` | O que acontece sem servidor no ar |
 | :--- | :--- | :--- |
 | Desta máquina | `"process"` (padrão) | Sobe um processo à parte, que continua depois do fim da sessão |
-| Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs e abre a página no Viewer |
+| Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs |
 | De outra máquina | sem efeito | Nada é iniciado; o agente envia quando o servidor responder |
 
 O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8765`. Um
 servidor em outra máquina exige o segredo em `token_file`, ou na variável
 `VOILA_TOKEN_FILE`.
+
+### Como abrir a página
+
+`tar_voila_start()` mostra o endereço da página e o devolve, conforme o lugar em que o R
+roda:
+
+| Onde o R roda | Endereço mostrado | Abre sozinho |
+| :--- | :--- | :--- |
+| Console do RStudio | Traduzido por `rstudioapi::translateLocalUrl()` | No Viewer |
+| Terminal do RStudio Server | O mesmo, obtido do `rserver-url` | Não; clique no endereço |
+| Outra sessão interativa com tela gráfica | O configurado em `url` | No navegador |
+| `Rscript`, agendador ou terminal remoto | O configurado em `url` | Não |
+
+```{r}
+# Guarda o endereco para usar depois
+page_url <- tar_voila_start()
+```
+
+No terminal, o código de acesso do endereço muda quando a página do RStudio é recarregada.
+Se o endereço não abrir, use um terminal novo.
 
 ## Quem faz o quê em uma execução
 
@@ -180,7 +200,7 @@ Arquivos que o acompanhamento grava:
 | :--- | :--- | :--- |
 | `tar_voila_config_set()` | Valida e guarda os parâmetros na sessão do R | A configuração, invisível |
 | `tar_voila_config_get()` | Mostra a configuração em uso | A configuração, ou `NULL` |
-| `tar_voila_start()` | Monta o plano, garante o servidor e sobe o agente | `TRUE`, ou `FALSE` sem monitor |
+| `tar_voila_start()` | Monta o plano, garante o servidor e sobe o agente | O endereço da página, ou `NULL` sem monitor |
 | `tar_voila_status()` | Junta o agente, a fila local e o plano no servidor | Objeto `tar_voila_status` |
 | `tar_voila_stop()` | Encerra o agente antes do fim do pipeline | `TRUE`, ou `FALSE` sem agente |
 
@@ -198,6 +218,9 @@ Arquivos que o acompanhamento grava:
 | `tar_voila_server_up()` | Confere o servidor e sobe o local se preciso |
 | `tar_voila_server_launch()` | Sobe o servidor como processo ou job do RStudio |
 | `tar_voila_server_get()` | Consulta uma rota do servidor |
+| `tar_voila_page_url()` | Escolhe o endereço da página conforme o lugar em que o R roda |
+| `tar_voila_proxy_url()` | Monta o endereço no terminal do RStudio Server |
+| `tar_voila_page_open()` | Abre a página no Viewer ou no navegador |
 | `tar_voila_agent_start()` | Grava o plano e sobe o agente |
 | `tar_voila_queue_count()` | Conta os registros ainda não confirmados |
 | `tar_voila_binary()` | Localiza o binário compilado na instalação |

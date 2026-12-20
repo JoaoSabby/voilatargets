@@ -3,6 +3,9 @@ local_voila <- function(env = parent.frame()) {
   withr::local_envvar(
     VOILA_URL = NA,
     VOILA_TOKEN_FILE = NA,
+    RS_SERVER_URL = NA,
+    RS_PORT_TOKEN = NA,
+    DISPLAY = NA,
     R_USER_DATA_DIR = withr::local_tempdir(.local_envir = env),
     .local_envir = env
   )

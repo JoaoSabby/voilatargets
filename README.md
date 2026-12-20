@@ -40,6 +40,9 @@ tar_make()
 Utilize um conjunto de run + pipeline único por execução: repetir o conjunto substitui o
 registro anterior no histórico do Voilà.
 
+`tar_voila_start()` mostra o endereço da página e o devolve. No RStudio Server, tanto no
+console quanto no terminal, o endereço já vem traduzido para abrir no seu navegador.
+
 `tar_voila_status()` mostra o agente, a fila e os passos. `tar_voila_stop()` encerra o
 agente antes do fim.
 

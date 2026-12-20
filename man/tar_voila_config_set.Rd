@@ -88,7 +88,7 @@ Com \code{url} em \verb{127.0.0.1} ou \code{localhost} e nenhum servidor no ar,
 \code{\link[=tar_voila_start]{tar_voila_start()}} sobe o Voilà da forma escolhida em \code{server}:
 \itemize{
 \item \code{"process"}: processo à parte, que continua depois do fim da sessão do R.
-\item \code{"rstudio"}: job na aba Background Jobs do RStudio, com a página no Viewer.
+\item \code{"rstudio"}: job na aba Background Jobs do RStudio.
 Fora do RStudio, a configuração é recusada.
 }
 
