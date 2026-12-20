@@ -68,7 +68,7 @@
 #' @param phases Lista nomeada: cada item é uma fase, com os nomes dos targets
 #'   dela. O padrão é `list()`, sem fases.
 #' @param url Endereço do servidor, com `http://` ou `https://`. O padrão vem da
-#'   variável de ambiente `VOILA_URL` e, sem ela, é `http://127.0.0.1:8080`.
+#'   variável de ambiente `VOILA_URL` e, sem ela, é `http://127.0.0.1:8765`.
 #' @param server Modo do servidor local: `"process"` (padrão) ou `"rstudio"`.
 #' @param token_file Arquivo com o segredo da API, exigido por servidor em outra
 #'   máquina. O padrão vem da variável de ambiente `VOILA_TOKEN_FILE`.

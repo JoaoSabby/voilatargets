@@ -11,7 +11,7 @@
       tar_voila_run_id: r1
       tar_voila_pipeline_name: vendas {1 + 1}
       phases: Carga, Fim
-      url: http://127.0.0.1:8080
+      url: http://127.0.0.1:8765
       server: process
       token_file: desligado
 

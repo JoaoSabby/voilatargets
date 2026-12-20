@@ -3,14 +3,14 @@
     Code
       is_ready <- tar_voila_server_up(local_config())
     Message
-      v Voilà em <http://127.0.0.1:8080>
+      v Voilà em <http://127.0.0.1:8765>
 
 # endereco de outra maquina nunca sobe servidor e nao impede o agente
 
     Code
       is_ready <- tar_voila_server_up(config)
     Message
-      x O servidor <http://servidor:8080> não respondeu: conexao recusada
+      x O servidor <http://servidor:8765> não respondeu: conexao recusada
       x O envio começa quando o servidor voltar.
 
 # credencial recusada ou protocolo sem v1 impedem o agente
@@ -18,7 +18,7 @@
     Code
       is_ready <- tar_voila_server_up(local_config())
     Message
-      x O servidor <http://127.0.0.1:8080> recusou o plano: sem credencial
+      x O servidor <http://127.0.0.1:8765> recusou o plano: sem credencial
       x O pipeline segue sem monitor.
 
 ---
@@ -26,6 +26,6 @@
     Code
       is_ready <- tar_voila_server_up(local_config())
     Message
-      x O servidor <http://127.0.0.1:8080> recusou o plano: protocolo v1 ausente
+      x O servidor <http://127.0.0.1:8765> recusou o plano: protocolo v1 ausente
       x O pipeline segue sem monitor.
 

@@ -37,7 +37,7 @@ test_that("endereco local sem servidor sobe o servidor e espera", {
 test_that("endereco de outra maquina nunca sobe servidor e nao impede o agente", {
   local_voila()
   calls <- local_health(down)
-  config <- local_config(url = "http://servidor:8080")
+  config <- local_config(url = "http://servidor:8765")
   expect_snapshot(is_ready <- tar_voila_server_up(config))
   expect_equal(is_ready, TRUE)
   expect_null(calls$launched)

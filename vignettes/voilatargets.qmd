@@ -27,9 +27,9 @@ outro processo, que lê o que o pipeline já grava em disco e envia ao servidor.
 ## Situação da versão 0.1.0
 
 O pacote traz o Voilà 1.1.0. A API de entrada (`/v1/`) e o comando `voila agent`
-chegam no Voilà 2.0.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
+chegam no Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
 pipeline roda normalmente. O que esta página diz sobre o agente e o servidor
-descreve o contrato definido para a 2.0.0.
+descreve o contrato definido para a 1.2.0.
 :::
 
 ## Visão geral
@@ -123,7 +123,7 @@ largura.
 | Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs e abre a página no Viewer |
 | De outra máquina | sem efeito | Nada é iniciado; o agente envia quando o servidor responder |
 
-O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8080`. Um
+O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8765`. Um
 servidor em outra máquina exige o segredo em `token_file`, ou na variável
 `VOILA_TOKEN_FILE`.
 

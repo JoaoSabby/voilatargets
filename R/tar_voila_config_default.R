@@ -20,7 +20,7 @@ tar_voila_config_default <- function() {
     tar_voila_run_id = character(),
     tar_voila_pipeline_name = character(),
     phases = list(),
-    url = Sys.getenv("VOILA_URL", unset = "http://127.0.0.1:8080"),
+    url = Sys.getenv("VOILA_URL", unset = "http://127.0.0.1:8765"),
     server = "process",
     token_file = token_file
   )

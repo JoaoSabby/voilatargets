@@ -46,7 +46,7 @@ processados. Unidades da mesma execução precisam de nomes diferentes, como
 dela. O padrão é \code{list()}, sem fases.}
 
 \item{url}{Endereço do servidor, com \verb{http://} ou \verb{https://}. O padrão vem da
-variável de ambiente \code{VOILA_URL} e, sem ela, é \verb{http://127.0.0.1:8080}.}
+variável de ambiente \code{VOILA_URL} e, sem ela, é \verb{http://127.0.0.1:8765}.}
 
 \item{server}{Modo do servidor local: \code{"process"} (padrão) ou \code{"rstudio"}.}
 

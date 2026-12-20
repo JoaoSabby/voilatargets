@@ -1,7 +1,7 @@
 test_that("a primeira chamada usa os padroes", {
   local_voila()
   config <- local_config()
-  expect_equal(config@url, "http://127.0.0.1:8080")
+  expect_equal(config@url, "http://127.0.0.1:8765")
   expect_equal(config@server, "process")
   expect_null(config@tar_voila_logger_file)
 })
@@ -52,7 +52,7 @@ test_that("valores invalidos interrompem e mantem a configuracao anterior", {
     tar_voila_config_set(token_file = "/nao/existe")
     tar_voila_config_set(tar_voila_run_id = 1)
   })
-  expect_equal(tar_voila_config_get()@url, "http://127.0.0.1:8080")
+  expect_equal(tar_voila_config_get()@url, "http://127.0.0.1:8765")
 })
 
 test_that("server = rstudio para fora do RStudio", {

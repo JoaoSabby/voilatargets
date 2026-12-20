@@ -5,7 +5,7 @@ painel [Voilà](https://github.com/JoaoSabby/voila). O pipeline não muda: um ag
 parte lê o store, o log e a telemetria e envia o andamento ao servidor.
 
 > **Situação:** o pacote traz o Voilà 1.1.0. A API de entrada e o agente chegam no
-> Voilà 2.0.0. Até lá, `tar_voila_start()` avisa que não há monitor e o pipeline roda
+> Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o pipeline roda
 > normalmente.
 
 ## Instalação
