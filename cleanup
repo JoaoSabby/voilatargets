@@ -1,3 +1,3 @@
 #!/bin/sh
 # Apaga o que a compilacao do Voila gerou
-rm -rf src/voila src/voila-src src/go-home
+rm -rf src/voila src/voila-src src/go-home src/Makevars

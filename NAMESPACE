@@ -41,14 +41,9 @@ importFrom(jsonlite,
   validate,
   write_json
 )
-importFrom(processx,process)
-importFrom(purrr,
-  detect,
-  every,
-  map,
-  map_chr,
-  map_lgl,
-  pmap
+importFrom(processx,
+  process,
+  run
 )
 importFrom(rlang,
   "%||%",
@@ -57,8 +52,10 @@ importFrom(rlang,
   exec,
   is_call,
   is_installed,
+  is_interactive,
   is_named,
   is_string,
   try_fetch
 )
+importFrom(utils,browseURL)
 importFrom(uuid,UUIDgenerate)

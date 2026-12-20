@@ -66,7 +66,7 @@ tar_voila_status <- function() {
   status <- tar_voila_status_class(
     active = is_active,
     agent = agent_info,
-    queued = tar_voila_queue_count(session@config@store),
+    queued = tar_voila_queue_count(session@config@tar_voila_targets_store),
     server = server_info
   )
 

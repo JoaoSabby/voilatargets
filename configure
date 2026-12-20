@@ -1,5 +1,5 @@
 #!/bin/sh
-# Confere, antes da compilacao do Voila, o sistema, a CPU e a versao do Go.
+# Confere o sistema e a versao do Go e escolhe o nivel de CPU da compilacao do Voila.
 
 # Interrompe a instalacao com a mensagem informada
 fail_install() {
@@ -7,17 +7,17 @@ fail_install() {
   exit 1
 }
 
-# So Linux em x86-64
-if [ "$(uname -s)" != "Linux" ] || [ "$(uname -m)" != "x86_64" ]; then
-  fail_install "o voilatargets so instala em Linux x86-64."
-fi
+# Confere se a CPU tem todas as instrucoes informadas
+has_cpu_flags() {
+  for v_flag in "$@"; do
+    grep -qw "${v_flag}" /proc/cpuinfo || return 1
+  done
+}
 
-# O binario usa GOAMD64=v4, que exige estas instrucoes
-for v_flag in avx512f avx512bw avx512cd avx512dq avx512vl; do
-  if ! grep -qw "${v_flag}" /proc/cpuinfo; then
-    fail_install "esta CPU nao tem ${v_flag}. O Voila e compilado com GOAMD64=v4 (AVX-512)."
-  fi
-done
+# So Linux
+if [ "$(uname -s)" != "Linux" ]; then
+  fail_install "o voilatargets so instala em Linux."
+fi
 
 # Versao do Go pedida pelo go.mod do Voila
 v_required=$(tar -xzOf src/voila.tar.gz voila-src/go.mod | sed -n 's/^go //p')
@@ -35,4 +35,15 @@ if [ "${v_oldest}" != "${v_required}" ]; then
   fail_install "o Go instalado e o ${v_found}. ${v_help}"
 fi
 
-echo "Go ${v_found} e AVX-512 encontrados"
+# Nivel de CPU: v4 com AVX-512, v3 com AVX2, v1 nas demais. O Go recusa o binario em CPU
+# abaixo do nivel, por isso a lista traz todas as instrucoes que ele confere.
+v_level="v1"
+if has_cpu_flags avx avx2 bmi1 bmi2 f16c fma abm movbe; then
+  v_level="v3"
+  if has_cpu_flags avx512f avx512bw avx512cd avx512dq avx512vl; then
+    v_level="v4"
+  fi
+fi
+sed "s/@GOAMD64@/${v_level}/" src/Makevars.in > src/Makevars
+
+echo "Go ${v_found} encontrado; Voila compilado com GOAMD64=${v_level}"

@@ -5,13 +5,12 @@
 \title{Configurar o acompanhamento do pipeline no Voilà}
 \usage{
 tar_voila_config_set(
-  store,
-  log_file,
-  telemetry_dir,
-  crew_log_dir,
-  run,
-  pipeline,
-  detail,
+  tar_voila_targets_store,
+  tar_voila_targets_crew_log_dir,
+  tar_voila_logger_file,
+  tar_voila_autometric_dir,
+  tar_voila_run_id,
+  tar_voila_pipeline_name,
   phases,
   url,
   server,
@@ -19,30 +18,35 @@ tar_voila_config_set(
 )
 }
 \arguments{
-\item{store}{Pasta do store do \code{targets}, em geral
+\item{tar_voila_targets_store}{Pasta do store do \code{targets}, em geral
 \code{targets::tar_config_get("store")}. Obrigatório na primeira chamada.}
 
-\item{log_file}{Arquivo de log do pipeline, em JSON Lines. \code{NULL} (padrão)
-desliga a fonte.}
-
-\item{telemetry_dir}{Pasta informada em \code{crew::crew_options_metrics(path)}, com
-os arquivos do \code{autometric}. \code{NULL} (padrão) desliga a fonte.}
-
-\item{crew_log_dir}{Pasta informada em
+\item{tar_voila_targets_crew_log_dir}{Pasta informada em
 \code{crew::crew_options_local(log_directory)}. \code{NULL} (padrão) desliga a fonte.}
 
-\item{run}{Identificação da execução. As unidades com o mesmo \code{run} aparecem
-juntas na página. Obrigatório na primeira chamada.}
+\item{tar_voila_logger_file}{Arquivo de log do pipeline, em JSON Lines. \code{NULL}
+(padrão) desliga a fonte.}
 
-\item{pipeline}{Nome do pipeline ou da unidade. Obrigatório na primeira chamada.}
+\item{tar_voila_autometric_dir}{Pasta informada em
+\code{crew::crew_options_metrics(path)}, com os arquivos do \code{autometric}. \code{NULL}
+(padrão) desliga a fonte.}
 
-\item{detail}{Texto livre mostrado ao lado do nome. O padrão é vazio.}
+\item{tar_voila_run_id}{ID de agrupamento: todas as unidades com o mesmo valor
+pertencem à mesma execução. No Voilà, é uma pasta do histórico e aparece na
+lista de pipelines já processados. Em geral é a data e a hora do início.
+Utilize um conjunto de run + pipeline único por execução. Obrigatório na
+primeira chamada.}
+
+\item{tar_voila_pipeline_name}{Nome do pipeline ou da unidade, com até 30
+caracteres. É o título no topo da página do Voilà e aparece na lista de
+processados. Unidades da mesma execução precisam de nomes diferentes, como
+\code{"vendas loja 12"} e \code{"vendas loja 13"}. Obrigatório na primeira chamada.}
 
 \item{phases}{Lista nomeada: cada item é uma fase, com os nomes dos targets
 dela. O padrão é \code{list()}, sem fases.}
 
 \item{url}{Endereço do servidor, com \verb{http://} ou \verb{https://}. O padrão vem da
-variável de ambiente \code{VOILA_URL} e, sem ela, é \verb{http://127.0.0.1:8080}.}
+variável de ambiente \code{VOILA_URL} e, sem ela, é \verb{http://127.0.0.1:8765}.}
 
 \item{server}{Modo do servidor local: \code{"process"} (padrão) ou \code{"rstudio"}.}
 
@@ -59,12 +63,15 @@ Valida os parâmetros e os caminhos do pipeline e os guarda na sessão do R, par
 }
 \details{
 Uma chamada nova troca só os argumentos informados e mantém os outros. Em uma
-execução com várias unidades, basta trocar \code{pipeline} e \code{detail} entre uma
-unidade e outra. \code{NULL} é um valor: ele desliga a fonte.
+execução com várias unidades, basta trocar \code{tar_voila_pipeline_name}
+entre uma unidade e outra. \code{NULL} é um valor: ele desliga a fonte.
 
 Um caminho que ainda não existe é aceito quando a pasta acima dele existe,
 porque o store, o log e a telemetria são criados pelo próprio pipeline. Os
 caminhos são convertidos para absolutos.
+
+Utilize um conjunto de run + pipeline único por execução. Os dois formam a chave
+do histórico do Voilà, e repetir o conjunto substitui o registro anterior.
 
 Fluxo: reúne os valores informados, completa com os que já estavam em uso (ou
 com os padrões, na primeira chamada), converte os caminhos, confere o modo do
@@ -81,7 +88,7 @@ Com \code{url} em \verb{127.0.0.1} ou \code{localhost} e nenhum servidor no ar,
 \code{\link[=tar_voila_start]{tar_voila_start()}} sobe o Voilà da forma escolhida em \code{server}:
 \itemize{
 \item \code{"process"}: processo à parte, que continua depois do fim da sessão do R.
-\item \code{"rstudio"}: job na aba Background Jobs do RStudio, com a página no Viewer.
+\item \code{"rstudio"}: job na aba Background Jobs do RStudio.
 Fora do RStudio, a configuração é recusada.
 }
 
@@ -91,15 +98,14 @@ Servidor em outra máquina nunca é iniciado pelo pacote.
 \examples{
 # Primeira unidade da execução
 tar_voila_config_set(
-  store = file.path(tempdir(), "_targets"),
-  run = "20261220T080000",
-  pipeline = "vendas",
-  detail = "loja 12",
+  tar_voila_targets_store = file.path(tempdir(), "_targets"),
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas",
   phases = list(Carga = c("raw_sales", "loaded_sales"))
 )
 
 # Unidade seguinte: só muda o que é diferente
-tar_voila_config_set(pipeline = "clientes")
+tar_voila_config_set(tar_voila_pipeline_name = "clientes")
 tar_voila_config_get()
 
 }

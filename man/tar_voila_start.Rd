@@ -7,8 +7,8 @@
 tar_voila_start()
 }
 \value{
-De forma invisível, \code{TRUE} com o agente em execução ou \code{FALSE} quando o
-pipeline vai rodar sem monitor.
+De forma invisível, o endereço da página do Voilà, já traduzido, ou
+\code{NULL} quando o pipeline vai rodar sem monitor.
 }
 \description{
 Monta o plano a partir dos targets declarados, garante o servidor do Voilà e
@@ -38,6 +38,23 @@ a mais.
 \if{html}{\figure{tar_voila_start.png}{options: alt="Fluxograma de tar_voila_start"}}
 }
 
+\section{Endereço da página}{
+
+Com o servidor no ar, a função mostra o endereço da página e o devolve:
+\itemize{
+\item Console do RStudio: o endereço passa por \code{rstudioapi::translateLocalUrl()} e a
+página abre no Viewer.
+\item Terminal do RStudio Server: o mesmo endereço, obtido do programa \code{rserver-url}
+que vem com o RStudio. Ele é mostrado, sem abrir nada. O código de acesso muda
+quando a página do RStudio é recarregada; se o endereço não abrir, use um
+terminal novo.
+\item Outros casos: o endereço configurado em \code{url}. O navegador só abre em sessão
+interativa com tela gráfica.
+}
+
+Cada endereço é aberto uma vez por sessão do R.
+}
+
 \section{Falhas}{
 
 A função interrompe só quando não há configuração ou o plano é inválido, antes
@@ -53,9 +70,9 @@ e o pipeline segue:
 \examples{
 \dontrun{
 tar_voila_config_set(
-  store = targets::tar_config_get("store"),
-  run = "20261220T080000",
-  pipeline = "vendas"
+  tar_voila_targets_store = targets::tar_config_get("store"),
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas"
 )
 tar_voila_start()
 targets::tar_make()

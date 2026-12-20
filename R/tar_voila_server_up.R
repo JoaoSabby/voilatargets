@@ -3,14 +3,15 @@
 #'   espera até 10 segundos. Servidor de outra máquina nunca é iniciado.
 #' @details Servidor sem resposta não impede o acompanhamento: o agente guarda os registros
 #'   na fila e envia quando ele voltar. Credencial recusada ou protocolo sem `v1` impedem.
-#'   Chama `tar_voila_server_get()` e `tar_voila_server_launch()`.
+#'   Com o servidor pronto, mostra e abre a página. Chama `tar_voila_server_get()`,
+#'   `tar_voila_server_launch()` e `tar_voila_page_open()`.
 #' @param config Objeto `tar_voila_config`.
+#' @param page_url Endereço da página, de `tar_voila_page_url()`.
 #' @returns `TRUE` quando o agente pode ser iniciado; `FALSE` quando o servidor recusa.
-#' @importFrom purrr detect
 #' @importFrom cli cli_alert_success cli_alert_danger
 #' @importFrom rlang %||%
 #' @noRd
-tar_voila_server_up <- function(config) {
+tar_voila_server_up <- function(config, page_url) {
   ## Confere se ja ha um servidor no endereco
   health <- tar_voila_server_get(config, "/v1/health")
 
@@ -20,17 +21,12 @@ tar_voila_server_up <- function(config) {
     tar_voila_server_launch(config)
 
     # Espera a primeira resposta, em ate 50 tentativas
-    detect(seq_len(50L), function(attempt) {
+    Find(x = seq_len(50L), f = function(attempt) {
       Sys.sleep(0.2)
       is_up <- !is.na(tar_voila_server_get(config, "/v1/health")$status)
       return(is_up)
     })
     health <- tar_voila_server_get(config, "/v1/health")
-
-    # Pagina no Viewer quando o servidor e um job do RStudio
-    if (!is.na(health$status) && config@server == "rstudio") {
-      rstudioapi::viewer(config@url)
-    }
   }
 
   ## Sem resposta: o agente segue e envia depois
@@ -49,8 +45,9 @@ tar_voila_server_up <- function(config) {
     return(FALSE)
   }
 
-  ## Servidor pronto
-  cli_alert_success("Voil\u00e0 em {.url {server_url}}")
+  ## Servidor pronto: mostra e abre a pagina
+  cli_alert_success("Voil\u00e0 em {.url {page_url}}")
+  tar_voila_page_open(config)
   return(TRUE)
 }
 ####

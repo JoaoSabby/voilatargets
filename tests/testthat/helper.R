@@ -3,6 +3,9 @@ local_voila <- function(env = parent.frame()) {
   withr::local_envvar(
     VOILA_URL = NA,
     VOILA_TOKEN_FILE = NA,
+    RS_SERVER_URL = NA,
+    RS_PORT_TOKEN = NA,
+    DISPLAY = NA,
     R_USER_DATA_DIR = withr::local_tempdir(.local_envir = env),
     .local_envir = env
   )
@@ -13,7 +16,12 @@ local_voila <- function(env = parent.frame()) {
 # Configuracao valida em uma pasta temporaria
 local_config <- function(..., env = parent.frame()) {
   path_store <- withr::local_tempdir(.local_envir = env)
-  tar_voila_config_set(store = path_store, run = "r1", pipeline = "vendas", ...)
+  tar_voila_config_set(
+    tar_voila_targets_store = path_store,
+    tar_voila_run_id = "r1",
+    tar_voila_pipeline_name = "vendas",
+    ...
+  )
 }
 
 # Plano com um passo
@@ -75,7 +83,7 @@ local_server <- function(responses, env = parent.frame()) {
   )
   withr::defer(server$kill(), envir = env)
   url <- paste0("http://127.0.0.1:", port)
-  purrr::detect(seq_len(100L), function(attempt) {
+  Find(x = seq_len(100L), f = function(attempt) {
     Sys.sleep(0.1)
     !is.na(tar_voila_server_get(local_config(url = url), "/")$status)
   })

@@ -7,28 +7,33 @@
 #' @param commands Lista com a expressão do comando de cada target.
 #' @returns Vetor de texto com uma operação por target; vazio quando o comando não chama
 #'   função.
-#' @importFrom purrr map map_chr detect every
 #' @noRd
 tar_voila_operation_name <- function(commands) {
   ## Nome da funcao chamada em cada comando; comando sem chamada fica vazio
-  command_calls <- map(unname(commands), tar_voila_command_call)
-  operation_names <- map_chr(command_calls, function(command_call) {
-    if (!is.call(command_call)) {
-      return("")
-    }
-    function_name <- deparse1(command_call[[1L]])
-    return(function_name)
-  })
+  command_calls <- lapply(unname(commands), tar_voila_command_call)
+  operation_names <- vapply(
+    command_calls,
+    function(command_call) {
+      if (!is.call(command_call)) {
+        return("")
+      }
+      function_name <- deparse1(command_call[[1L]])
+      return(function_name)
+    },
+    character(1L)
+  )
 
   ## Primeira chamada dentro dos argumentos de cada comando
-  inner_calls <- map(command_calls, function(command_call) {
-    inner_call <- detect(as.list(command_call)[-1L], is.call)
+  inner_calls <- lapply(command_calls, function(command_call) {
+    inner_call <- Find(is.call, as.list(command_call)[-1L])
     return(inner_call)
   })
 
   ## A mesma funcao em volta de todos os targets e um gancho
   is_single_name <- length(unique(operation_names)) == 1L
-  is_hook <- length(commands) > 1L && is_single_name && every(inner_calls, is.call)
+  is_hook <- length(commands) > 1L &&
+    is_single_name &&
+    all(vapply(inner_calls, is.call, logical(1L)))
   if (is_hook) {
     operation_names <- tar_voila_operation_name(inner_calls)
   }

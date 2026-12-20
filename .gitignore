@@ -57,3 +57,4 @@ src/*.dll
 src/voila
 src/voila-src/
 src/go-home/
+src/Makevars

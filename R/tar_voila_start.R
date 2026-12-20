@@ -28,6 +28,20 @@
 #' @section Flow Chart:
 #' `r sub("width=[^ ]+ ", "", flow_embed(flow_view(tar_voila_start, prefix = "##", code = FALSE), "tar_voila_start", alt = "Fluxograma de tar_voila_start"))`
 #'
+#' @section Endereço da página:
+#' Com o servidor no ar, a função mostra o endereço da página e o devolve:
+#'
+#' * Console do RStudio: o endereço passa por `rstudioapi::translateLocalUrl()` e a
+#'   página abre no Viewer.
+#' * Terminal do RStudio Server: o mesmo endereço, obtido do programa `rserver-url`
+#'   que vem com o RStudio. Ele é mostrado, sem abrir nada. O código de acesso muda
+#'   quando a página do RStudio é recarregada; se o endereço não abrir, use um
+#'   terminal novo.
+#' * Outros casos: o endereço configurado em `url`. O navegador só abre em sessão
+#'   interativa com tela gráfica.
+#'
+#' Cada endereço é aberto uma vez por sessão do R.
+#'
 #' @section Falhas:
 #' A função interrompe só quando não há configuração ou o plano é inválido, antes
 #' de o pipeline começar. Falha do servidor ou do agente vira mensagem no console
@@ -37,8 +51,8 @@
 #' * Servidor sem o protocolo `v1` ou que recusa a credencial: o agente não sobe.
 #' * Agente que termina logo ao subir: o motivo está em `<store>/voila/agent.log`.
 #'
-#' @returns De forma invisível, `TRUE` com o agente em execução ou `FALSE` quando o
-#'   pipeline vai rodar sem monitor.
+#' @returns De forma invisível, o endereço da página do Voilà, já traduzido, ou
+#'   `NULL` quando o pipeline vai rodar sem monitor.
 #'
 #' @seealso [tar_voila_config_set()], [tar_voila_status()], [tar_voila_stop()]
 #'
@@ -51,9 +65,9 @@
 #' @examples
 #' \dontrun{
 #' tar_voila_config_set(
-#'   store = targets::tar_config_get("store"),
-#'   run = "20261220T080000",
-#'   pipeline = "vendas"
+#'   tar_voila_targets_store = targets::tar_config_get("store"),
+#'   tar_voila_run_id = "20261220T080000",
+#'   tar_voila_pipeline_name = "vendas"
 #' )
 #' tar_voila_start()
 #' targets::tar_make()
@@ -72,13 +86,17 @@ tar_voila_start <- function() {
   plan <- tar_voila_plan_build(config)
 
   ## Garante o servidor
-  if (!tar_voila_server_up(config)) {
-    return(invisible(FALSE))
+  page_url <- tar_voila_page_url(config)
+  if (!tar_voila_server_up(config, page_url)) {
+    return(invisible(NULL))
   }
 
   ## Encerra o agente anterior quando ele acompanha o mesmo store
   session <- voila_state$session
-  if (!is.null(session) && identical(session@config@store, config@store)) {
+  if (
+    !is.null(session) &&
+      identical(session@config@tar_voila_targets_store, config@tar_voila_targets_store)
+  ) {
     tar_voila_stop()
   }
 
@@ -86,19 +104,19 @@ tar_voila_start <- function() {
   agent <- tar_voila_agent_start(config, plan)
   agent$wait(timeout = 500)
   if (!agent$is_alive()) {
-    file_log <- file.path(config@store, "voila", "agent.log")
+    file_log <- file.path(config@tar_voila_targets_store, "voila", "agent.log")
     cli_alert_danger(
       "O agente do Voil\u00e0 n\u00e3o ficou em execu\u00e7\u00e3o. Motivo em {.file {file_log}}."
     )
     cli_alert_danger("O pipeline segue sem monitor.")
-    return(invisible(FALSE))
+    return(invisible(NULL))
   }
 
   ## Guarda a sessao para as outras funcoes
   voila_state$session <- tar_voila_session(config = config, plan = plan, agent = agent)
 
-  # Retorna o acompanhamento ativo
-  return(invisible(TRUE))
+  # Retorna o endereco da pagina
+  return(invisible(page_url))
 }
 ####
 ## Fim

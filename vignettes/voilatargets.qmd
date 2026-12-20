@@ -24,12 +24,12 @@ pipeline: monta o plano de passos, garante o servidor e sobe um agente. O agente
 outro processo, que lê o que o pipeline já grava em disco e envia ao servidor.
 
 ::: {.callout-important}
-## Situação da versão 0.1.0
+## Situação da versão 0.2.0
 
 O pacote traz o Voilà 1.1.0. A API de entrada (`/v1/`) e o comando `voila agent`
-chegam no Voilà 2.0.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
+chegam no Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
 pipeline roda normalmente. O que esta página diz sobre o agente e o servidor
-descreve o contrato definido para a 2.0.0.
+descreve o contrato definido para a 1.2.0.
 :::
 
 ## Visão geral
@@ -52,8 +52,11 @@ fila e envia quando ele voltar.
 
 ![Os cinco passos de uso.](figures/passos-de-uso.svg){fig-alt="Instalar, configurar com tar_voila_config_set, iniciar com tar_voila_start, rodar o tar_make e conferir com tar_voila_status."}
 
-A instalação precisa de Linux x86-64 com AVX-512 e do Go 1.26 ou mais novo. O Voilà é
-compilado nesse momento, sem acessar a internet.
+A instalação precisa de Linux e do Go 1.26 ou mais novo. O Voilà é compilado nesse
+momento, sem acessar a internet. O `configure` lê as instruções da CPU em `/proc/cpuinfo`
+e escolhe o nível do `GOAMD64`: `v4` com AVX-512, `v3` com AVX2 e `v1` nas demais. O
+binário não abre em uma CPU abaixo do nível com que foi compilado, então instale na
+máquina em que ele vai rodar.
 
 ```r
 pak::pak("JoaoSabby/voilatargets")
@@ -67,13 +70,12 @@ library(voilatargets)
 
 # Parametros e caminhos da execucao
 tar_voila_config_set(
-  store = tar_config_get("store"),
-  log_file = "/dados/logs/vendas.log",
-  telemetry_dir = "/dados/telemetria",
-  crew_log_dir = "/dados/logs/crew",
-  run = "20261220T080000",
-  pipeline = "vendas",
-  detail = "loja 12",
+  tar_voila_targets_store = tar_config_get("store"),
+  tar_voila_targets_crew_log_dir = "/dados/logs/crew",
+  tar_voila_logger_file = "/dados/logs/vendas.log",
+  tar_voila_autometric_dir = "/dados/telemetria",
+  tar_voila_run_id = "20261220T080000",
+  tar_voila_pipeline_name = "vendas",
   phases = list(
     Carga = c("raw_sales", "loaded_sales"),
     Publicacao = "published_sales"
@@ -87,26 +89,63 @@ tar_make()
 ```
 
 Em uma execução com várias unidades, troque só o que muda e inicie de novo. As
-unidades com o mesmo `run` aparecem juntas na página.
+unidades com o mesmo `tar_voila_run_id` aparecem juntas na página.
 
 ```{r}
 # Unidade seguinte da mesma execucao
-tar_voila_config_set(store = "_targets_clientes", pipeline = "clientes")
+tar_voila_config_set(
+  tar_voila_targets_store = "_targets_clientes",
+  tar_voila_pipeline_name = "clientes"
+)
 tar_voila_start()
 tar_make(store = "_targets_clientes")
 ```
+
+### Como identificar a execução
+
+| Parâmetro | Para que serve | Onde aparece no Voilà |
+| :--- | :--- | :--- |
+| `tar_voila_run_id` | ID de agrupamento: junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
+| `tar_voila_pipeline_name` | Diz qual pipeline ou unidade está rodando | Título no topo da página e lista de processados |
+
+**Utilize um conjunto de run + pipeline único por execução.** Os dois formam a chave do
+histórico, e repetir o conjunto substitui o registro anterior. Unidades da mesma execução
+precisam de nomes diferentes, como `"vendas loja 12"` e `"vendas loja 13"`.
+
+O nome aceita até 30 caracteres, para o topo da página caber em uma tela de 1280 pixels de
+largura.
 
 ### Onde o servidor roda
 
 | `url` | `server` | O que acontece sem servidor no ar |
 | :--- | :--- | :--- |
 | Desta máquina | `"process"` (padrão) | Sobe um processo à parte, que continua depois do fim da sessão |
-| Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs e abre a página no Viewer |
+| Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs |
 | De outra máquina | sem efeito | Nada é iniciado; o agente envia quando o servidor responder |
 
-O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8080`. Um
+O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8765`. Um
 servidor em outra máquina exige o segredo em `token_file`, ou na variável
 `VOILA_TOKEN_FILE`.
+
+### Como abrir a página
+
+`tar_voila_start()` mostra o endereço da página e o devolve, conforme o lugar em que o R
+roda:
+
+| Onde o R roda | Endereço mostrado | Abre sozinho |
+| :--- | :--- | :--- |
+| Console do RStudio | Traduzido por `rstudioapi::translateLocalUrl()` | No Viewer |
+| Terminal do RStudio Server | O mesmo, obtido do `rserver-url` | Não; clique no endereço |
+| Outra sessão interativa com tela gráfica | O configurado em `url` | No navegador |
+| `Rscript`, agendador ou terminal remoto | O configurado em `url` | Não |
+
+```{r}
+# Guarda o endereco para usar depois
+page_url <- tar_voila_start()
+```
+
+No terminal, o código de acesso do endereço muda quando a página do RStudio é recarregada.
+Se o endereço não abrir, use um terminal novo.
 
 ## Quem faz o quê em uma execução
 
@@ -161,7 +200,7 @@ Arquivos que o acompanhamento grava:
 | :--- | :--- | :--- |
 | `tar_voila_config_set()` | Valida e guarda os parâmetros na sessão do R | A configuração, invisível |
 | `tar_voila_config_get()` | Mostra a configuração em uso | A configuração, ou `NULL` |
-| `tar_voila_start()` | Monta o plano, garante o servidor e sobe o agente | `TRUE`, ou `FALSE` sem monitor |
+| `tar_voila_start()` | Monta o plano, garante o servidor e sobe o agente | O endereço da página, ou `NULL` sem monitor |
 | `tar_voila_status()` | Junta o agente, a fila local e o plano no servidor | Objeto `tar_voila_status` |
 | `tar_voila_stop()` | Encerra o agente antes do fim do pipeline | `TRUE`, ou `FALSE` sem agente |
 
@@ -179,6 +218,9 @@ Arquivos que o acompanhamento grava:
 | `tar_voila_server_up()` | Confere o servidor e sobe o local se preciso |
 | `tar_voila_server_launch()` | Sobe o servidor como processo ou job do RStudio |
 | `tar_voila_server_get()` | Consulta uma rota do servidor |
+| `tar_voila_page_url()` | Escolhe o endereço da página conforme o lugar em que o R roda |
+| `tar_voila_proxy_url()` | Monta o endereço no terminal do RStudio Server |
+| `tar_voila_page_open()` | Abre a página no Viewer ou no navegador |
 | `tar_voila_agent_start()` | Grava o plano e sobe o agente |
 | `tar_voila_queue_count()` | Conta os registros ainda não confirmados |
 | `tar_voila_binary()` | Localiza o binário compilado na instalação |
@@ -188,7 +230,7 @@ Arquivos que o acompanhamento grava:
 
 | Classe | Guarda | Recusa |
 | :--- | :--- | :--- |
-| `tar_voila_config` | Parâmetros e caminhos | Caminho impossível, `run` ou `pipeline` vazio, `url` inválida |
+| `tar_voila_config` | Parâmetros e caminhos | Caminho impossível, `tar_voila_run_id` ou `tar_voila_pipeline_name` vazio, `url` inválida |
 | `tar_voila_step` | Um passo do plano | Passo sem nome |
 | `tar_voila_plan` | O plano inteiro | Passos repetidos ou dependência fora do plano |
 | `tar_voila_session` | Configuração, plano e processo do agente | Agente parado |
@@ -199,9 +241,9 @@ Arquivos que o acompanhamento grava:
 | Caminho | Conteúdo |
 | :--- | :--- |
 | `R/` | Uma função ou classe por arquivo, com o mesmo nome |
-| `configure` | Confere o Linux, o AVX-512 e a versão do Go |
+| `configure` | Confere o Linux e o Go e escolhe o nível de CPU (`GOAMD64`) |
 | `src/voila.tar.gz` | Código Go do Voilà de uma versão fixa, com as dependências |
-| `src/Makevars`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
+| `src/Makevars.in`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
 | `inst/rstudio/voila_serve.R` | Script do job do RStudio |
 | `tools/update_voila.sh` | Troca a versão do Voilà que vai no pacote (só no repositório) |
 | `tests/testthat/` | Testes, um arquivo por função testada |

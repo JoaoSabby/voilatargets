@@ -15,7 +15,7 @@
     Message
       -- Voilà -----------------------------------------------------------------------
       v Agente ativo (pid <pid>)
-      v Servidor <http://127.0.0.1:8080> respondendo
+      v Servidor <http://127.0.0.1:8765> respondendo
       * Pipeline vendas, run r1, estado running
       * 17 de 24 passos concluídos
       * 0 com erro

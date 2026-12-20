@@ -2,13 +2,12 @@
 #'
 #' @usage
 #' tar_voila_config_set(
-#'   store,
-#'   log_file,
-#'   telemetry_dir,
-#'   crew_log_dir,
-#'   run,
-#'   pipeline,
-#'   detail,
+#'   tar_voila_targets_store,
+#'   tar_voila_targets_crew_log_dir,
+#'   tar_voila_logger_file,
+#'   tar_voila_autometric_dir,
+#'   tar_voila_run_id,
+#'   tar_voila_pipeline_name,
 #'   phases,
 #'   url,
 #'   server,
@@ -21,12 +20,15 @@
 #'
 #' @details
 #' Uma chamada nova troca só os argumentos informados e mantém os outros. Em uma
-#' execução com várias unidades, basta trocar `pipeline` e `detail` entre uma
-#' unidade e outra. `NULL` é um valor: ele desliga a fonte.
+#' execução com várias unidades, basta trocar `tar_voila_pipeline_name`
+#' entre uma unidade e outra. `NULL` é um valor: ele desliga a fonte.
 #'
 #' Um caminho que ainda não existe é aceito quando a pasta acima dele existe,
 #' porque o store, o log e a telemetria são criados pelo próprio pipeline. Os
 #' caminhos são convertidos para absolutos.
+#'
+#' Utilize um conjunto de run + pipeline único por execução. Os dois formam a chave
+#' do histórico do Voilà, e repetir o conjunto substitui o registro anterior.
 #'
 #' Fluxo: reúne os valores informados, completa com os que já estavam em uso (ou
 #' com os padrões, na primeira chamada), converte os caminhos, confere o modo do
@@ -40,27 +42,33 @@
 #' [tar_voila_start()] sobe o Voilà da forma escolhida em `server`:
 #'
 #' * `"process"`: processo à parte, que continua depois do fim da sessão do R.
-#' * `"rstudio"`: job na aba Background Jobs do RStudio, com a página no Viewer.
+#' * `"rstudio"`: job na aba Background Jobs do RStudio.
 #'   Fora do RStudio, a configuração é recusada.
 #'
 #' Servidor em outra máquina nunca é iniciado pelo pacote.
 #'
-#' @param store Pasta do store do `targets`, em geral
+#' @param tar_voila_targets_store Pasta do store do `targets`, em geral
 #'   `targets::tar_config_get("store")`. Obrigatório na primeira chamada.
-#' @param log_file Arquivo de log do pipeline, em JSON Lines. `NULL` (padrão)
-#'   desliga a fonte.
-#' @param telemetry_dir Pasta informada em `crew::crew_options_metrics(path)`, com
-#'   os arquivos do `autometric`. `NULL` (padrão) desliga a fonte.
-#' @param crew_log_dir Pasta informada em
+#' @param tar_voila_targets_crew_log_dir Pasta informada em
 #'   `crew::crew_options_local(log_directory)`. `NULL` (padrão) desliga a fonte.
-#' @param run Identificação da execução. As unidades com o mesmo `run` aparecem
-#'   juntas na página. Obrigatório na primeira chamada.
-#' @param pipeline Nome do pipeline ou da unidade. Obrigatório na primeira chamada.
-#' @param detail Texto livre mostrado ao lado do nome. O padrão é vazio.
+#' @param tar_voila_logger_file Arquivo de log do pipeline, em JSON Lines. `NULL`
+#'   (padrão) desliga a fonte.
+#' @param tar_voila_autometric_dir Pasta informada em
+#'   `crew::crew_options_metrics(path)`, com os arquivos do `autometric`. `NULL`
+#'   (padrão) desliga a fonte.
+#' @param tar_voila_run_id ID de agrupamento: todas as unidades com o mesmo valor
+#'   pertencem à mesma execução. No Voilà, é uma pasta do histórico e aparece na
+#'   lista de pipelines já processados. Em geral é a data e a hora do início.
+#'   Utilize um conjunto de run + pipeline único por execução. Obrigatório na
+#'   primeira chamada.
+#' @param tar_voila_pipeline_name Nome do pipeline ou da unidade, com até 30
+#'   caracteres. É o título no topo da página do Voilà e aparece na lista de
+#'   processados. Unidades da mesma execução precisam de nomes diferentes, como
+#'   `"vendas loja 12"` e `"vendas loja 13"`. Obrigatório na primeira chamada.
 #' @param phases Lista nomeada: cada item é uma fase, com os nomes dos targets
 #'   dela. O padrão é `list()`, sem fases.
 #' @param url Endereço do servidor, com `http://` ou `https://`. O padrão vem da
-#'   variável de ambiente `VOILA_URL` e, sem ela, é `http://127.0.0.1:8080`.
+#'   variável de ambiente `VOILA_URL` e, sem ela, é `http://127.0.0.1:8765`.
 #' @param server Modo do servidor local: `"process"` (padrão) ou `"rstudio"`.
 #' @param token_file Arquivo com o segredo da API, exigido por servidor em outra
 #'   máquina. O padrão vem da variável de ambiente `VOILA_TOKEN_FILE`.
@@ -81,30 +89,27 @@
 #' @examples
 #' # Primeira unidade da execução
 #' tar_voila_config_set(
-#'   store = file.path(tempdir(), "_targets"),
-#'   run = "20261220T080000",
-#'   pipeline = "vendas",
-#'   detail = "loja 12",
+#'   tar_voila_targets_store = file.path(tempdir(), "_targets"),
+#'   tar_voila_run_id = "20261220T080000",
+#'   tar_voila_pipeline_name = "vendas",
 #'   phases = list(Carga = c("raw_sales", "loaded_sales"))
 #' )
 #'
 #' # Unidade seguinte: só muda o que é diferente
-#' tar_voila_config_set(pipeline = "clientes")
+#' tar_voila_config_set(tar_voila_pipeline_name = "clientes")
 #' tar_voila_config_get()
 #'
 #' @importFrom cli cli_abort
-#' @importFrom purrr map
 #' @importFrom rlang current_env exec try_fetch
 #' @importFrom S7 props
 #' @export
 tar_voila_config_set <- function(
-  store,
-  log_file,
-  telemetry_dir,
-  crew_log_dir,
-  run,
-  pipeline,
-  detail,
+  tar_voila_targets_store,
+  tar_voila_targets_crew_log_dir,
+  tar_voila_logger_file,
+  tar_voila_autometric_dir,
+  tar_voila_run_id,
+  tar_voila_pipeline_name,
   phases,
   url,
   server,
@@ -126,8 +131,14 @@ tar_voila_config_set <- function(
 
   ## Ajusta os caminhos e o endereco
   # Caminhos absolutos, porque o agente roda em outro processo
-  path_names <- c("store", "log_file", "telemetry_dir", "crew_log_dir", "token_file")
-  config_values[path_names] <- map(config_values[path_names], tar_voila_path_absolute)
+  path_names <- c(
+    "tar_voila_targets_store",
+    "tar_voila_logger_file",
+    "tar_voila_autometric_dir",
+    "tar_voila_targets_crew_log_dir",
+    "token_file"
+  )
+  config_values[path_names] <- lapply(config_values[path_names], tar_voila_path_absolute)
 
   # Endereco sem a barra final, para juntar com as rotas
   if (tar_voila_is_text(config_values$url)) {
