@@ -44,6 +44,12 @@ agente antes do fim.
 
 ## Atualizar o Voilà que vai no pacote
 
+Todo dia o GitHub confere se saiu Voilà novo. Se saiu, traz o código, soma 1 ao minor do
+pacote, roda o `R CMD check` com um pipeline de verdade e publica na `main`. Se o check
+falhar, nada é publicado. Para receber a versão nova, reinstale o pacote.
+
+Para atualizar à mão:
+
 ```bash
 tools/update_voila.sh v1.2.0 ../voila
 ```

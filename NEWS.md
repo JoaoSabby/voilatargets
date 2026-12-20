@@ -1,3 +1,8 @@
+# voilatargets 0.3.0
+
+* O Voilà que vai no pacote passa a ser atualizado sozinho. Todo dia o GitHub confere
+  se saiu versão nova, testa e publica o pacote com ela.
+
 # voilatargets 0.2.1
 
 * Traz o Voilà 1.2.0, com a API de entrada (`/v1/`) e o comando `voila agent`:

@@ -1,0 +1,99 @@
+# Confere todo dia se saiu Voila novo. Se saiu, traz o codigo, soma 1 ao minor do pacote,
+# roda o R CMD check e publica na main. Nos PRs, roda so o R CMD check.
+name: voila
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Uma execucao por vez em cada branch
+concurrency:
+  group: voila-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # A permissao de escrita nao vale para PR de outro repositorio
+    permissions:
+      contents: write
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      _R_CHECK_CRAN_INCOMING_: "false"
+    steps:
+      # Sem credencial gravada: so o passo final recebe o token para publicar
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Procurar Voila novo
+        id: release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v_tag="$(gh api repos/JoaoSabby/voila/releases/latest --jq .tag_name)"
+          v_current="v$(sed -n 's|^Config/voila/version: ||p' DESCRIPTION)"
+          v_newest="$(printf '%s\n%s\n' "${v_current}" "${v_tag}" | sort -V | tail -n 1)"
+          echo "No pacote: ${v_current}. Publicado: ${v_tag}."
+          if [ "${v_newest}" != "${v_current}" ]; then
+            echo "tag=${v_tag}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Trazer o codigo do Voila
+        if: steps.release.outputs.tag
+        env:
+          v_tag: ${{ steps.release.outputs.tag }}
+        run: |
+          git clone --quiet --depth 1 --branch "${v_tag}" \
+            https://github.com/JoaoSabby/voila.git "${RUNNER_TEMP}/voila"
+          tools/update_voila.sh "${v_tag}" "${RUNNER_TEMP}/voila"
+
+      - name: Ler a versao do Go
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+        run: tar -xzOf src/voila.tar.gz voila-src/go.mod > "${RUNNER_TEMP}/go.mod"
+
+      - uses: actions/setup-go@v7
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+        with:
+          go-version-file: ${{ runner.temp }}/go.mod
+          cache: false
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+
+      - uses: r-lib/actions/setup-r@v2
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      # Inclui o teste que acompanha um pipeline de verdade com o Voila compilado
+      - uses: r-lib/actions/check-r-package@v2
+        if: steps.release.outputs.tag || github.event_name == 'pull_request'
+        with:
+          args: 'c("--no-manual", "--as-cran")'
+          error-on: '"warning"'
+
+      - name: Publicar na main
+        if: steps.release.outputs.tag && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          v_tag: ${{ steps.release.outputs.tag }}
+        run: |
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DESCRIPTION NEWS.md src/voila.tar.gz
+          git commit --quiet -m "Traz o Voilà ${v_tag#v}"
+          git push origin HEAD:main

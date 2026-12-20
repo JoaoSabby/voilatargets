@@ -236,7 +236,8 @@ Arquivos que o acompanhamento grava:
 | `src/voila.tar.gz` | Código Go do Voilà de uma versão fixa, com as dependências |
 | `src/Makevars.in`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
 | `inst/rstudio/voila_serve.R` | Script do job do RStudio |
-| `tools/update_voila.sh` | Troca a versão do Voilà que vai no pacote (só no repositório) |
+| `tools/update_voila.sh` | Troca a versão do Voilà que vai no pacote e soma 1 ao minor (só no repositório) |
+| `.github/workflows/voila.yml` | Roda esse script todo dia, testa e publica na `main` (só no repositório) |
 | `tests/testthat/` | Testes, um arquivo por função testada |
 
 ## Quando algo falha
