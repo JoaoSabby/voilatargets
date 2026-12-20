@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1080 308" width="1080" height="308" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="passos-de-uso-title passos-de-uso-desc">
+<title id="passos-de-uso-title">Da instalação ao acompanhamento</title>
+<desc id="passos-de-uso-desc">Cinco passos: instalar, configurar, iniciar o acompanhamento, rodar o tar_make e conferir a situação.</desc>
+<defs><marker id="passos-de-uso-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#566070"/></marker><marker id="passos-de-uso-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"/></marker></defs>
+<rect width="1080" height="308" fill="#f4f5f7"/>
+<rect x="20" y="84" width="208" height="48" rx="0" fill="#eceef2" stroke="none" stroke-width="1"/>
+<rect x="228" y="84" width="208" height="48" rx="0" fill="#e3e6eb" stroke="none" stroke-width="1"/>
+<rect x="436" y="84" width="208" height="48" rx="0" fill="#e5edfd" stroke="none" stroke-width="1"/>
+<rect x="644" y="84" width="208" height="48" rx="0" fill="#e3e6eb" stroke="none" stroke-width="1"/>
+<rect x="852" y="84" width="208" height="48" rx="0" fill="#eceef2" stroke="none" stroke-width="1"/>
+<path d="M436,84 H644 M436,132 H644" stroke="#2563eb" fill="none"/>
+<text x="124" y="36" fill="#566070" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.1em">01</text>
+<line x1="124" y1="48" x2="124" y2="68" stroke="#b9c0cb"/>
+<circle cx="124" cy="108" r="36" fill="#f4f5f7" stroke="#151b26"/>
+<path transform="translate(112 96)" d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5M12 12l8 -4.5M12 12l0 9M12 12l-8 -4.5" fill="none" stroke="#151b26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="176" fill="#151b26" font-size="15" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Instalar</text>
+<text x="124" y="200" fill="#151b26" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">pak::pak()</text>
+<text x="124" y="224" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Compila o Voilà em Go</text>
+<text x="124" y="242" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">com GOAMD64=v4</text>
+<text x="332" y="36" fill="#566070" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.1em">02</text>
+<line x1="332" y1="48" x2="332" y2="68" stroke="#b9c0cb"/>
+<circle cx="332" cy="108" r="36" fill="#f4f5f7" stroke="#151b26"/>
+<path transform="translate(320 96)" d="M14 3v4a1 1 0 0 0 1 1h4M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2M9 13h6M9 17h6" fill="none" stroke="#151b26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="176" fill="#151b26" font-size="15" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Configurar</text>
+<text x="332" y="200" fill="#151b26" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">tar_voila_config_set()</text>
+<text x="332" y="224" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Valida os caminhos e</text>
+<text x="332" y="242" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">guarda na sessão do R</text>
+<text x="540" y="36" fill="#2563eb" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.1em">03</text>
+<line x1="540" y1="48" x2="540" y2="68" stroke="#2563eb"/>
+<circle cx="540" cy="108" r="36" fill="#f4f5f7" stroke="#2563eb"/>
+<path transform="translate(528 96)" d="M7 4v16l13 -8z" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540" y="176" fill="#2563eb" font-size="15" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Iniciar</text>
+<text x="540" y="200" fill="#151b26" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">tar_voila_start()</text>
+<text x="540" y="224" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Monta o plano, sobe o</text>
+<text x="540" y="242" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">servidor e o agente</text>
+<text x="748" y="36" fill="#566070" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.1em">04</text>
+<line x1="748" y1="48" x2="748" y2="68" stroke="#b9c0cb"/>
+<circle cx="748" cy="108" r="36" fill="#f4f5f7" stroke="#151b26"/>
+<path transform="translate(736 96)" d="M6 3v6M6 15v6M18 3v18M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M9 12h9" fill="none" stroke="#151b26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="748" y="176" fill="#151b26" font-size="15" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Rodar</text>
+<text x="748" y="200" fill="#151b26" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">targets::tar_make()</text>
+<text x="748" y="224" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Sem mudança no pipeline;</text>
+<text x="748" y="242" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">o agente acompanha</text>
+<text x="956" y="36" fill="#566070" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.1em">05</text>
+<line x1="956" y1="48" x2="956" y2="68" stroke="#b9c0cb"/>
+<circle cx="956" cy="108" r="36" fill="#f4f5f7" stroke="#151b26"/>
+<path transform="translate(944 96)" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6" fill="none" stroke="#151b26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="176" fill="#151b26" font-size="15" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" font-weight="600" text-anchor="middle">Conferir</text>
+<text x="956" y="200" fill="#151b26" font-size="12" font-family="'IBM Plex Mono', ui-monospace, Consolas, monospace" text-anchor="middle">tar_voila_status()</text>
+<text x="956" y="224" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Mostra agente, fila</text>
+<text x="956" y="242" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">e passos concluídos</text>
+<text x="540" y="284" fill="#566070" font-size="12" font-family="'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Em execuções com várias unidades, os passos 2 a 4 se repetem para cada uma.</text>
+</svg>

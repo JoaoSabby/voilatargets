@@ -1,0 +1,38 @@
+#!/bin/sh
+# Confere, antes da compilacao do Voila, o sistema, a CPU e a versao do Go.
+
+# Interrompe a instalacao com a mensagem informada
+fail_install() {
+  echo "ERRO: $1" >&2
+  exit 1
+}
+
+# So Linux em x86-64
+if [ "$(uname -s)" != "Linux" ] || [ "$(uname -m)" != "x86_64" ]; then
+  fail_install "o voilatargets so instala em Linux x86-64."
+fi
+
+# O binario usa GOAMD64=v4, que exige estas instrucoes
+for v_flag in avx512f avx512bw avx512cd avx512dq avx512vl; do
+  if ! grep -qw "${v_flag}" /proc/cpuinfo; then
+    fail_install "esta CPU nao tem ${v_flag}. O Voila e compilado com GOAMD64=v4 (AVX-512)."
+  fi
+done
+
+# Versao do Go pedida pelo go.mod do Voila
+v_required=$(tar -xzOf src/voila.tar.gz voila-src/go.mod | sed -n 's/^go //p')
+v_help="Instale o Go ${v_required} ou mais novo (https://go.dev/dl/) e deixe o comando go no PATH."
+
+# Go presente
+if ! command -v go > /dev/null 2>&1; then
+  fail_install "o Go nao foi encontrado. ${v_help}"
+fi
+
+# Go na versao pedida ou mais novo
+v_found=$(GOTOOLCHAIN=local go env GOVERSION | sed 's/^go//; s/ .*//')
+v_oldest=$(printf '%s\n%s\n' "${v_required}" "${v_found}" | sort -V | head -n 1)
+if [ "${v_oldest}" != "${v_required}" ]; then
+  fail_install "o Go instalado e o ${v_found}. ${v_help}"
+fi
+
+echo "Go ${v_found} e AVX-512 encontrados"

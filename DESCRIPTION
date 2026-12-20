@@ -1,0 +1,45 @@
+Package: voilatargets
+Title: Acompanhar Pipelines 'targets' no Painel 'Voilà'
+Version: 0.1.0
+Authors@R: 
+    person("Joao B. G.", "de Brito", , "joao@sabby.com.br", role = c("aut", "cre", "cph"))
+Description: Liga a execução de um pipeline do pacote 'targets' ao painel
+    'Voilà' <https://github.com/JoaoSabby/voila>. O pacote guarda os caminhos do
+    store, do log e da telemetria, monta o plano de passos a partir dos targets
+    declarados, garante que o servidor local esteja no ar e sobe o agente que
+    envia o andamento ao servidor. O pipeline não muda e nenhuma falha do painel
+    interrompe a execução.
+License: MIT + file LICENSE
+URL: https://github.com/JoaoSabby/voilatargets
+BugReports: https://github.com/JoaoSabby/voilatargets/issues
+Depends: 
+    R (>= 4.3.0)
+Imports: 
+    callr,
+    cli,
+    curl,
+    jsonlite,
+    processx,
+    purrr,
+    rlang (>= 1.1.0),
+    S7 (>= 0.2.0),
+    targets (>= 1.7.0),
+    uuid
+Suggests: 
+    crew,
+    httpuv,
+    quarto,
+    rstudioapi,
+    tarchetypes,
+    testthat (>= 3.2.0),
+    withr
+VignetteBuilder: 
+    quarto
+Config/roxygen2/markdown: TRUE
+Config/testthat/edition: 3
+Config/voila/version: 1.1.0
+Encoding: UTF-8
+Language: pt-BR
+OS_type: unix
+SystemRequirements: Go (>= 1.26), Linux x86-64 com AVX-512
+Config/roxygen2/version: 8.1.1

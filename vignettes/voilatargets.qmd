@@ -1,0 +1,220 @@
+---
+title: "Do targets ao Voilà: estrutura e funcionamento do voilatargets"
+lang: pt-BR
+vignette: >
+  %\VignetteIndexEntry{Do targets ao Voilà: estrutura e funcionamento do voilatargets}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    eval: false
+---
+
+```{=html}
+<style>
+/* Os diagramas usam a largura toda; fora do pkgdown a pagina tambem fica mais larga */
+body:not(:has(.container)) { max-width: 1120px; }
+figure, div.figure { margin: 1em 0; }
+figure img, div.figure img { max-width: 100%; height: auto; margin: 0; padding: 0; box-sizing: border-box; }
+</style>
+```
+
+O `voilatargets` liga um pipeline do `targets` ao painel Voilà. Ele não muda o
+pipeline: monta o plano de passos, garante o servidor e sobe um agente. O agente é
+outro processo, que lê o que o pipeline já grava em disco e envia ao servidor.
+
+::: {.callout-important}
+## Situação da versão 0.1.0
+
+O pacote traz o Voilà 1.1.0. A API de entrada (`/v1/`) e o comando `voila agent`
+chegam no Voilà 2.0.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
+pipeline roda normalmente. O que esta página diz sobre o agente e o servidor
+descreve o contrato definido para a 2.0.0.
+:::
+
+## Visão geral
+
+![Do pipeline à página. Em azul, o caminho dos registros.](figures/visao-geral.svg){fig-alt="O pipeline grava o store, o log e a telemetria. O agente, iniciado pelo voilatargets, lê essas fontes, guarda na fila e envia ao servidor, que atualiza a página."}
+
+Cada parte tem um papel:
+
+| Parte | Papel |
+| :--- | :--- |
+| `targets` e `crew` | Rodam o pipeline e gravam o store, o log e a telemetria, como sempre |
+| `voilatargets` | Valida a configuração, monta o plano e sobe o servidor local e o agente |
+| `voila agent` | Lê as fontes, guarda cada registro na fila local e envia ao servidor |
+| `voila serve` | Recebe o plano e os registros, guarda o histórico e serve a página |
+
+O pipeline nunca espera a rede. Se o servidor cair, o agente guarda os registros na
+fila e envia quando ele voltar.
+
+## Como usar
+
+![Os cinco passos de uso.](figures/passos-de-uso.svg){fig-alt="Instalar, configurar com tar_voila_config_set, iniciar com tar_voila_start, rodar o tar_make e conferir com tar_voila_status."}
+
+A instalação precisa de Linux x86-64 com AVX-512 e do Go 1.26 ou mais novo. O Voilà é
+compilado nesse momento, sem acessar a internet.
+
+```r
+pak::pak("JoaoSabby/voilatargets")
+```
+
+No script que roda o pipeline, configure e inicie antes do `tar_make()`:
+
+```{r}
+library(targets)
+library(voilatargets)
+
+# Parametros e caminhos da execucao
+tar_voila_config_set(
+  store = tar_config_get("store"),
+  log_file = "/dados/logs/vendas.log",
+  telemetry_dir = "/dados/telemetria",
+  crew_log_dir = "/dados/logs/crew",
+  run = "20261220T080000",
+  pipeline = "vendas",
+  detail = "loja 12",
+  phases = list(
+    Carga = c("raw_sales", "loaded_sales"),
+    Publicacao = "published_sales"
+  )
+)
+
+# Monta o plano e sobe o servidor e o agente
+tar_voila_start()
+
+tar_make()
+```
+
+Em uma execução com várias unidades, troque só o que muda e inicie de novo. As
+unidades com o mesmo `run` aparecem juntas na página.
+
+```{r}
+# Unidade seguinte da mesma execucao
+tar_voila_config_set(store = "_targets_clientes", pipeline = "clientes")
+tar_voila_start()
+tar_make(store = "_targets_clientes")
+```
+
+### Onde o servidor roda
+
+| `url` | `server` | O que acontece sem servidor no ar |
+| :--- | :--- | :--- |
+| Desta máquina | `"process"` (padrão) | Sobe um processo à parte, que continua depois do fim da sessão |
+| Desta máquina | `"rstudio"` | Sobe um job na aba Background Jobs e abre a página no Viewer |
+| De outra máquina | sem efeito | Nada é iniciado; o agente envia quando o servidor responder |
+
+O padrão de `url` vem da variável `VOILA_URL` e, sem ela, é `http://127.0.0.1:8080`. Um
+servidor em outra máquina exige o segredo em `token_file`, ou na variável
+`VOILA_TOKEN_FILE`.
+
+## Quem faz o quê em uma execução
+
+![Responsabilidades de cada parte.](figures/raias.svg){fig-alt="Quatro raias. O script R configura, inicia e roda o pipeline. O voilatargets valida, monta o plano e sobe o servidor e o agente. O agente lê e envia. O servidor atualiza a página e grava o histórico."}
+
+O `tar_voila_start()` devolve o controle ao script assim que o agente sobe. A partir
+daí o `tar_make()` e o agente rodam lado a lado, e a única ligação entre eles são os
+arquivos em disco.
+
+### Como o plano é montado
+
+`tar_voila_start()` lê os targets com `tar_manifest()` e `tar_network()`, em um processo
+separado. Os pacotes do pipeline não são carregados na sua sessão.
+
+| Campo do passo | Origem |
+| :--- | :--- |
+| `STEP` | Nome do target |
+| `OPERATION` | Função chamada no comando; um gancho que envolve todos os targets é descartado |
+| `PHASE` | Argumento `phases` de `tar_voila_config_set()` |
+| `STAGE` | `description` do target |
+| `DEPENDS` | Dependências entre os targets |
+
+### Como a telemetria chega ao passo certo
+
+Antes de rodar cada target, o `targets` grava o nome dele na coluna `phase` do
+`autometric`. As amostras de CPU e memória do `crew_options_metrics()` já saem com esse
+nome, e o agente só precisa lê-lo. Por isso o `_targets.R` não ganha nenhuma linha.
+
+## Percurso do plano e dos registros
+
+![O que acontece com cada documento, de quem o cria até o histórico.](figures/procedimento.svg){fig-alt="O plano é montado e conferido pelo voilatargets, entregue ao agente e validado pelo servidor. Cada registro entra na fila do agente, espera o servidor e é aplicado ao estado."}
+
+A espera em azul é a parte que protege a execução: o registro é gravado em
+`<store>/voila/spool.jsonl` antes do envio e só conta como entregue quando o servidor
+confirma. Cada registro tem um número de sequência, então reenviar não muda o estado.
+
+Arquivos que o acompanhamento grava:
+
+| Arquivo | Quem grava | Conteúdo |
+| :--- | :--- | :--- |
+| `<store>/voila/plan.json` | `voilatargets` | Plano da execução |
+| `<store>/voila/agent.log` | agente | Mensagens do agente |
+| `<store>/voila/spool.jsonl` | agente | Fila de registros |
+| `<store>/voila/spool.ack` | agente | Último registro confirmado |
+| `tools::R_user_dir("voilatargets", "data")` | servidor local | Configuração, histórico e log |
+
+## O que cada função faz
+
+### Funções públicas
+
+| Função | O que faz | Devolve |
+| :--- | :--- | :--- |
+| `tar_voila_config_set()` | Valida e guarda os parâmetros na sessão do R | A configuração, invisível |
+| `tar_voila_config_get()` | Mostra a configuração em uso | A configuração, ou `NULL` |
+| `tar_voila_start()` | Monta o plano, garante o servidor e sobe o agente | `TRUE`, ou `FALSE` sem monitor |
+| `tar_voila_status()` | Junta o agente, a fila local e o plano no servidor | Objeto `tar_voila_status` |
+| `tar_voila_stop()` | Encerra o agente antes do fim do pipeline | `TRUE`, ou `FALSE` sem agente |
+
+### Funções internas
+
+| Função | O que faz |
+| :--- | :--- |
+| `tar_voila_config_default()` | Padrões da primeira configuração |
+| `tar_voila_path_absolute()` | Converte os caminhos para absolutos |
+| `tar_voila_plan_build()` | Monta o plano a partir dos targets |
+| `tar_voila_pipeline_read()` | Lê os targets, as dependências e os workers no processo separado |
+| `tar_voila_operation_name()` | Descobre a função chamada em cada target |
+| `tar_voila_command_call()` | Separa a chamada principal de um comando |
+| `tar_voila_plan_json()` | Converte o plano para o JSON do contrato |
+| `tar_voila_server_up()` | Confere o servidor e sobe o local se preciso |
+| `tar_voila_server_launch()` | Sobe o servidor como processo ou job do RStudio |
+| `tar_voila_server_get()` | Consulta uma rota do servidor |
+| `tar_voila_agent_start()` | Grava o plano e sobe o agente |
+| `tar_voila_queue_count()` | Conta os registros ainda não confirmados |
+| `tar_voila_binary()` | Localiza o binário compilado na instalação |
+| `tar_voila_is_text()`, `tar_voila_is_path_ready()`, `tar_voila_is_local()`, `tar_voila_is_rstudio()` | Conferências usadas pelas outras funções |
+
+### Classes S7
+
+| Classe | Guarda | Recusa |
+| :--- | :--- | :--- |
+| `tar_voila_config` | Parâmetros e caminhos | Caminho impossível, `run` ou `pipeline` vazio, `url` inválida |
+| `tar_voila_step` | Um passo do plano | Passo sem nome |
+| `tar_voila_plan` | O plano inteiro | Passos repetidos ou dependência fora do plano |
+| `tar_voila_session` | Configuração, plano e processo do agente | Agente parado |
+| `tar_voila_status` | Resposta de `tar_voila_status()` | Nada; só leitura |
+
+## Estrutura do pacote
+
+| Caminho | Conteúdo |
+| :--- | :--- |
+| `R/` | Uma função ou classe por arquivo, com o mesmo nome |
+| `configure` | Confere o Linux, o AVX-512 e a versão do Go |
+| `src/voila.tar.gz` | Código Go do Voilà de uma versão fixa, com as dependências |
+| `src/Makevars`, `src/install.libs.R` | Compilam o Voilà e copiam o binário para `bin/` |
+| `inst/rstudio/voila_serve.R` | Script do job do RStudio |
+| `tools/update_voila.sh` | Troca a versão do Voilà que vai no pacote (só no repositório) |
+| `tests/testthat/` | Testes, um arquivo por função testada |
+
+## Quando algo falha
+
+Só um erro de configuração interrompe o script, e sempre antes do `tar_make()`.
+Qualquer falha do painel deixa o pipeline seguir.
+
+| Situação | O que acontece |
+| :--- | :--- |
+| Caminho ou parâmetro inválido | `tar_voila_config_set()` para e mostra cada problema |
+| Pipeline que não pode ser lido | `tar_voila_start()` para com o erro do `_targets.R` |
+| Servidor fora do ar | Aviso no console; o agente envia quando ele voltar |
+| Credencial recusada ou servidor sem `v1` | Aviso no console; o pipeline roda sem monitor |
+| Agente que termina ao subir | Aviso com o caminho do `agent.log`; o pipeline roda sem monitor |

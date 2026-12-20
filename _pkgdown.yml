@@ -1,0 +1,14 @@
+url: ~
+lang: pt
+template:
+  bootstrap: 5
+reference:
+- title: Configuração
+  contents:
+  - tar_voila_config_set
+  - tar_voila_config_get
+- title: Acompanhamento
+  contents:
+  - tar_voila_start
+  - tar_voila_status
+  - tar_voila_stop

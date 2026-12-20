@@ -1,0 +1,33 @@
+#' @title Padrões da configuração
+#' @description Valores usados na primeira chamada a `tar_voila_config_set()`. `store`,
+#'   `run` e `pipeline` não têm padrão e ficam vazios, para a classe pedir o valor.
+#' @returns Lista com uma entrada por propriedade de `tar_voila_config`.
+#' @noRd
+tar_voila_config_default <- function() {
+  ## O arquivo do segredo so existe quando a variavel de ambiente esta preenchida
+  token_file <- NULL
+  if (nzchar(Sys.getenv("VOILA_TOKEN_FILE"))) {
+    token_file <- Sys.getenv("VOILA_TOKEN_FILE")
+  }
+
+  ## Monta os padroes
+  config_values <- list(
+    store = character(),
+    log_file = NULL,
+    telemetry_dir = NULL,
+    crew_log_dir = NULL,
+    run = character(),
+    pipeline = character(),
+    detail = "",
+    phases = list(),
+    url = Sys.getenv("VOILA_URL", unset = "http://127.0.0.1:8080"),
+    server = "process",
+    token_file = token_file
+  )
+
+  # Retorna os padroes
+  return(config_values)
+}
+####
+## Fim
+#
