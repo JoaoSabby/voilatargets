@@ -51,7 +51,7 @@
 #' @examples
 #' \dontrun{
 #' tar_voila_config_set(
-#'   store = targets::tar_config_get("store"),
+#'   tar_voila_targets_store = targets::tar_config_get("store"),
 #'   run = "20261220T080000",
 #'   pipeline = "vendas"
 #' )
@@ -78,7 +78,10 @@ tar_voila_start <- function() {
 
   ## Encerra o agente anterior quando ele acompanha o mesmo store
   session <- voila_state$session
-  if (!is.null(session) && identical(session@config@store, config@store)) {
+  if (
+    !is.null(session) &&
+      identical(session@config@tar_voila_targets_store, config@tar_voila_targets_store)
+  ) {
     tar_voila_stop()
   }
 
@@ -86,7 +89,7 @@ tar_voila_start <- function() {
   agent <- tar_voila_agent_start(config, plan)
   agent$wait(timeout = 500)
   if (!agent$is_alive()) {
-    file_log <- file.path(config@store, "voila", "agent.log")
+    file_log <- file.path(config@tar_voila_targets_store, "voila", "agent.log")
     cli_alert_danger(
       "O agente do Voil\u00e0 n\u00e3o ficou em execu\u00e7\u00e3o. Motivo em {.file {file_log}}."
     )

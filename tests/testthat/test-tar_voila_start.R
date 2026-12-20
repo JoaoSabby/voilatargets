@@ -10,20 +10,20 @@ test_that("o agente recebe so as fontes ligadas e fica na sessao", {
     tar_voila_server_up = function(config) TRUE
   )
   local_binary(c("echo \"$@\"", "exec sleep 60"))
-  config <- local_config(telemetry_dir = tempdir())
+  config <- local_config(tar_voila_autometric_dir = tempdir())
   withr::defer(tar_voila_stop())
 
   expect_equal(tar_voila_start(), TRUE)
-  path_voila <- file.path(config@store, "voila")
+  path_voila <- file.path(config@tar_voila_targets_store, "voila")
   expect_equal(
     readLines(file.path(path_voila, "agent.log")),
     paste(
       "agent -plan",
       file.path(path_voila, "plan.json"),
       "-store",
-      config@store,
+      config@tar_voila_targets_store,
       "-telemetry-dir",
-      config@telemetry_dir,
+      config@tar_voila_autometric_dir,
       "-url",
       config@url
     )

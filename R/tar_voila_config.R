@@ -2,7 +2,8 @@
 #' @description Guarda os parâmetros e os caminhos informados em `tar_voila_config_set()`
 #'   e recusa valores inválidos antes de o pipeline começar.
 #' @details As propriedades são as mesmas dos argumentos de `tar_voila_config_set()`.
-#'   `NULL` em `log_file`, `telemetry_dir` ou `crew_log_dir` desliga a fonte.
+#'   `NULL` em `tar_voila_targets_crew_log_dir`, `tar_voila_logger_file` ou
+#'   `tar_voila_autometric_dir` desliga a fonte.
 #' @returns Objeto S7 `tar_voila_config`.
 #' @importFrom S7 new_class new_union class_character class_list method<- props
 #' @importFrom S7 methods_register
@@ -13,10 +14,10 @@ tar_voila_config <- new_class(
   name = "tar_voila_config",
   package = "voilatargets",
   properties = list(
-    store = class_character,
-    log_file = new_union(NULL, class_character),
-    telemetry_dir = new_union(NULL, class_character),
-    crew_log_dir = new_union(NULL, class_character),
+    tar_voila_targets_store = class_character,
+    tar_voila_targets_crew_log_dir = new_union(NULL, class_character),
+    tar_voila_logger_file = new_union(NULL, class_character),
+    tar_voila_autometric_dir = new_union(NULL, class_character),
     run = class_character,
     pipeline = class_character,
     detail = class_character,
@@ -28,11 +29,14 @@ tar_voila_config <- new_class(
   validator = function(self) {
     ## Confere os caminhos; o store e obrigatorio e as outras fontes aceitam NULL
     path_values <- list(
-      log_file = self@log_file,
-      telemetry_dir = self@telemetry_dir,
-      crew_log_dir = self@crew_log_dir
+      tar_voila_targets_crew_log_dir = self@tar_voila_targets_crew_log_dir,
+      tar_voila_logger_file = self@tar_voila_logger_file,
+      tar_voila_autometric_dir = self@tar_voila_autometric_dir
     )
-    path_values <- c(list(store = self@store), path_values[lengths(path_values) > 0L])
+    path_values <- c(
+      list(tar_voila_targets_store = self@tar_voila_targets_store),
+      path_values[lengths(path_values) > 0L]
+    )
     is_path_broken <- !vapply(path_values, tar_voila_is_path_ready, logical(1L))
     path_messages <- paste0(
       "`",

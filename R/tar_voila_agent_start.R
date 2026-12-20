@@ -15,7 +15,7 @@
 #' @noRd
 tar_voila_agent_start <- function(config, plan, call = caller_env()) {
   ## Grava o plano
-  path_voila <- file.path(config@store, "voila")
+  path_voila <- file.path(config@tar_voila_targets_store, "voila")
   dir.create(path_voila, showWarnings = FALSE, recursive = TRUE)
   file_plan <- file.path(path_voila, "plan.json")
   writeLines(tar_voila_plan_json(plan), file_plan, useBytes = TRUE)
@@ -23,10 +23,10 @@ tar_voila_agent_start <- function(config, plan, call = caller_env()) {
   ## Monta os argumentos; o c() descarta as fontes desligadas
   agent_options <- c(
     "-plan" = file_plan,
-    "-store" = config@store,
-    "-log-file" = config@log_file,
-    "-telemetry-dir" = config@telemetry_dir,
-    "-crew-log-dir" = config@crew_log_dir,
+    "-store" = config@tar_voila_targets_store,
+    "-log-file" = config@tar_voila_logger_file,
+    "-telemetry-dir" = config@tar_voila_autometric_dir,
+    "-crew-log-dir" = config@tar_voila_targets_crew_log_dir,
     "-url" = config@url,
     "-token-file" = config@token_file
   )

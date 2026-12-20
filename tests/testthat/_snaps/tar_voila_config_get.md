@@ -4,10 +4,10 @@
       tar_voila_config_get()
     Message
       -- Configuração do Voilà -------------------------------------------------------
-      store: /tmp
-      log_file: desligado
-      telemetry_dir: desligado
-      crew_log_dir: desligado
+      tar_voila_targets_store: /tmp
+      tar_voila_targets_crew_log_dir: desligado
+      tar_voila_logger_file: desligado
+      tar_voila_autometric_dir: desligado
       run: r1
       pipeline: vendas {1 + 1}
       detail:

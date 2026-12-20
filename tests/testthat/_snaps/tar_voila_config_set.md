@@ -7,28 +7,28 @@
       ! A configuração do Voilà é inválida.
       Caused by error:
       ! <voilatargets::tar_voila_config> object is invalid:
-      - `store` deve ser um caminho, e a pasta acima dele deve existir
+      - `tar_voila_targets_store` deve ser um caminho, e a pasta acima dele deve existir
       - `run` deve ser um texto preenchido
       - `pipeline` deve ser um texto preenchido
 
 ---
 
     Code
-      tar_voila_config_set(store = "/nao/existe/_targets")
+      tar_voila_config_set(tar_voila_targets_store = "/nao/existe/_targets")
     Condition
       Error in `tar_voila_config_set()`:
       ! A configuração do Voilà é inválida.
       Caused by error:
       ! <voilatargets::tar_voila_config> object is invalid:
-      - `store` deve ser um caminho, e a pasta acima dele deve existir
+      - `tar_voila_targets_store` deve ser um caminho, e a pasta acima dele deve existir
     Code
-      tar_voila_config_set(log_file = "/nao/existe/vendas.log", url = "servidor:80")
+      tar_voila_config_set(tar_voila_logger_file = "/nao/existe/vendas.log", url = "servidor:80")
     Condition
       Error in `tar_voila_config_set()`:
       ! A configuração do Voilà é inválida.
       Caused by error:
       ! <voilatargets::tar_voila_config> object is invalid:
-      - `log_file` deve ser um caminho, e a pasta acima dele deve existir
+      - `tar_voila_logger_file` deve ser um caminho, e a pasta acima dele deve existir
       - `url` deve começar com http:// ou https://
     Code
       tar_voila_config_set(phases = list("a"), server = "docker", detail = NA)

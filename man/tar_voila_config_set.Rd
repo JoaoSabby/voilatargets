@@ -5,10 +5,10 @@
 \title{Configurar o acompanhamento do pipeline no Voilà}
 \usage{
 tar_voila_config_set(
-  store,
-  log_file,
-  telemetry_dir,
-  crew_log_dir,
+  tar_voila_targets_store,
+  tar_voila_targets_crew_log_dir,
+  tar_voila_logger_file,
+  tar_voila_autometric_dir,
   run,
   pipeline,
   detail,
@@ -19,24 +19,32 @@ tar_voila_config_set(
 )
 }
 \arguments{
-\item{store}{Pasta do store do \code{targets}, em geral
+\item{tar_voila_targets_store}{Pasta do store do \code{targets}, em geral
 \code{targets::tar_config_get("store")}. Obrigatório na primeira chamada.}
 
-\item{log_file}{Arquivo de log do pipeline, em JSON Lines. \code{NULL} (padrão)
-desliga a fonte.}
-
-\item{telemetry_dir}{Pasta informada em \code{crew::crew_options_metrics(path)}, com
-os arquivos do \code{autometric}. \code{NULL} (padrão) desliga a fonte.}
-
-\item{crew_log_dir}{Pasta informada em
+\item{tar_voila_targets_crew_log_dir}{Pasta informada em
 \code{crew::crew_options_local(log_directory)}. \code{NULL} (padrão) desliga a fonte.}
 
-\item{run}{Identificação da execução. As unidades com o mesmo \code{run} aparecem
-juntas na página. Obrigatório na primeira chamada.}
+\item{tar_voila_logger_file}{Arquivo de log do pipeline, em JSON Lines. \code{NULL}
+(padrão) desliga a fonte.}
 
-\item{pipeline}{Nome do pipeline ou da unidade. Obrigatório na primeira chamada.}
+\item{tar_voila_autometric_dir}{Pasta informada em
+\code{crew::crew_options_metrics(path)}, com os arquivos do \code{autometric}. \code{NULL}
+(padrão) desliga a fonte.}
 
-\item{detail}{Texto livre mostrado ao lado do nome. O padrão é vazio.}
+\item{run}{Identificação da execução, em geral a data e a hora do início. Serve
+para juntar as unidades de uma mesma execução: cada \code{run} é uma pasta no
+histórico do Voilà e aparece na lista de pipelines já processados. Use um valor
+novo a cada execução e repita-o nas unidades dela. Obrigatório na primeira
+chamada.}
+
+\item{pipeline}{Nome do pipeline ou da unidade. É o título no topo da página do
+Voilà, aparece na lista de processados e começa o nome do arquivo do histórico.
+Obrigatório na primeira chamada.}
+
+\item{detail}{Texto livre que diferencia unidades com o mesmo \code{pipeline}, como a
+loja ou a tabela. Aparece ao lado do título e na lista de processados e
+completa o nome do arquivo do histórico. O padrão é vazio.}
 
 \item{phases}{Lista nomeada: cada item é uma fase, com os nomes dos targets
 dela. O padrão é \code{list()}, sem fases.}
@@ -66,6 +74,9 @@ Um caminho que ainda não existe é aceito quando a pasta acima dele existe,
 porque o store, o log e a telemetria são criados pelo próprio pipeline. Os
 caminhos são convertidos para absolutos.
 
+O histórico guarda um arquivo por unidade, em \verb{<run>/<pipeline>_<detail>.json}.
+Repetir os três valores substitui o registro anterior.
+
 Fluxo: reúne os valores informados, completa com os que já estavam em uso (ou
 com os padrões, na primeira chamada), converte os caminhos, confere o modo do
 servidor e valida tudo na classe S7 \code{tar_voila_config}.
@@ -91,7 +102,7 @@ Servidor em outra máquina nunca é iniciado pelo pacote.
 \examples{
 # Primeira unidade da execução
 tar_voila_config_set(
-  store = file.path(tempdir(), "_targets"),
+  tar_voila_targets_store = file.path(tempdir(), "_targets"),
   run = "20261220T080000",
   pipeline = "vendas",
   detail = "loja 12",

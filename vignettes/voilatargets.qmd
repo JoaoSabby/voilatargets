@@ -70,10 +70,10 @@ library(voilatargets)
 
 # Parametros e caminhos da execucao
 tar_voila_config_set(
-  store = tar_config_get("store"),
-  log_file = "/dados/logs/vendas.log",
-  telemetry_dir = "/dados/telemetria",
-  crew_log_dir = "/dados/logs/crew",
+  tar_voila_targets_store = tar_config_get("store"),
+  tar_voila_targets_crew_log_dir = "/dados/logs/crew",
+  tar_voila_logger_file = "/dados/logs/vendas.log",
+  tar_voila_autometric_dir = "/dados/telemetria",
   run = "20261220T080000",
   pipeline = "vendas",
   detail = "loja 12",
@@ -94,10 +94,21 @@ unidades com o mesmo `run` aparecem juntas na página.
 
 ```{r}
 # Unidade seguinte da mesma execucao
-tar_voila_config_set(store = "_targets_clientes", pipeline = "clientes")
+tar_voila_config_set(tar_voila_targets_store = "_targets_clientes", pipeline = "clientes")
 tar_voila_start()
 tar_make(store = "_targets_clientes")
 ```
+
+### Para que servem `run`, `pipeline` e `detail`
+
+| Parâmetro | Para que serve | Onde aparece no Voilà |
+| :--- | :--- | :--- |
+| `run` | Junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
+| `pipeline` | Diz qual pipeline ou unidade está rodando | Título no topo da página e lista de processados |
+| `detail` | Diferencia unidades com o mesmo `pipeline` | Ao lado do título e na lista de processados |
+
+O histórico guarda um arquivo por unidade, em `<run>/<pipeline>_<detail>.json`. Repetir
+os três valores substitui o registro anterior.
 
 ### Onde o servidor roda
 

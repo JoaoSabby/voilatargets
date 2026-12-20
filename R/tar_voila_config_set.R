@@ -2,10 +2,10 @@
 #'
 #' @usage
 #' tar_voila_config_set(
-#'   store,
-#'   log_file,
-#'   telemetry_dir,
-#'   crew_log_dir,
+#'   tar_voila_targets_store,
+#'   tar_voila_targets_crew_log_dir,
+#'   tar_voila_logger_file,
+#'   tar_voila_autometric_dir,
 #'   run,
 #'   pipeline,
 #'   detail,
@@ -28,6 +28,9 @@
 #' porque o store, o log e a telemetria são criados pelo próprio pipeline. Os
 #' caminhos são convertidos para absolutos.
 #'
+#' O histórico guarda um arquivo por unidade, em `<run>/<pipeline>_<detail>.json`.
+#' Repetir os três valores substitui o registro anterior.
+#'
 #' Fluxo: reúne os valores informados, completa com os que já estavam em uso (ou
 #' com os padrões, na primeira chamada), converte os caminhos, confere o modo do
 #' servidor e valida tudo na classe S7 `tar_voila_config`.
@@ -45,18 +48,26 @@
 #'
 #' Servidor em outra máquina nunca é iniciado pelo pacote.
 #'
-#' @param store Pasta do store do `targets`, em geral
+#' @param tar_voila_targets_store Pasta do store do `targets`, em geral
 #'   `targets::tar_config_get("store")`. Obrigatório na primeira chamada.
-#' @param log_file Arquivo de log do pipeline, em JSON Lines. `NULL` (padrão)
-#'   desliga a fonte.
-#' @param telemetry_dir Pasta informada em `crew::crew_options_metrics(path)`, com
-#'   os arquivos do `autometric`. `NULL` (padrão) desliga a fonte.
-#' @param crew_log_dir Pasta informada em
+#' @param tar_voila_targets_crew_log_dir Pasta informada em
 #'   `crew::crew_options_local(log_directory)`. `NULL` (padrão) desliga a fonte.
-#' @param run Identificação da execução. As unidades com o mesmo `run` aparecem
-#'   juntas na página. Obrigatório na primeira chamada.
-#' @param pipeline Nome do pipeline ou da unidade. Obrigatório na primeira chamada.
-#' @param detail Texto livre mostrado ao lado do nome. O padrão é vazio.
+#' @param tar_voila_logger_file Arquivo de log do pipeline, em JSON Lines. `NULL`
+#'   (padrão) desliga a fonte.
+#' @param tar_voila_autometric_dir Pasta informada em
+#'   `crew::crew_options_metrics(path)`, com os arquivos do `autometric`. `NULL`
+#'   (padrão) desliga a fonte.
+#' @param run Identificação da execução, em geral a data e a hora do início. Serve
+#'   para juntar as unidades de uma mesma execução: cada `run` é uma pasta no
+#'   histórico do Voilà e aparece na lista de pipelines já processados. Use um valor
+#'   novo a cada execução e repita-o nas unidades dela. Obrigatório na primeira
+#'   chamada.
+#' @param pipeline Nome do pipeline ou da unidade. É o título no topo da página do
+#'   Voilà, aparece na lista de processados e começa o nome do arquivo do histórico.
+#'   Obrigatório na primeira chamada.
+#' @param detail Texto livre que diferencia unidades com o mesmo `pipeline`, como a
+#'   loja ou a tabela. Aparece ao lado do título e na lista de processados e
+#'   completa o nome do arquivo do histórico. O padrão é vazio.
 #' @param phases Lista nomeada: cada item é uma fase, com os nomes dos targets
 #'   dela. O padrão é `list()`, sem fases.
 #' @param url Endereço do servidor, com `http://` ou `https://`. O padrão vem da
@@ -81,7 +92,7 @@
 #' @examples
 #' # Primeira unidade da execução
 #' tar_voila_config_set(
-#'   store = file.path(tempdir(), "_targets"),
+#'   tar_voila_targets_store = file.path(tempdir(), "_targets"),
 #'   run = "20261220T080000",
 #'   pipeline = "vendas",
 #'   detail = "loja 12",
@@ -97,10 +108,10 @@
 #' @importFrom S7 props
 #' @export
 tar_voila_config_set <- function(
-  store,
-  log_file,
-  telemetry_dir,
-  crew_log_dir,
+  tar_voila_targets_store,
+  tar_voila_targets_crew_log_dir,
+  tar_voila_logger_file,
+  tar_voila_autometric_dir,
   run,
   pipeline,
   detail,
@@ -125,7 +136,13 @@ tar_voila_config_set <- function(
 
   ## Ajusta os caminhos e o endereco
   # Caminhos absolutos, porque o agente roda em outro processo
-  path_names <- c("store", "log_file", "telemetry_dir", "crew_log_dir", "token_file")
+  path_names <- c(
+    "tar_voila_targets_store",
+    "tar_voila_logger_file",
+    "tar_voila_autometric_dir",
+    "tar_voila_targets_crew_log_dir",
+    "token_file"
+  )
   config_values[path_names] <- lapply(config_values[path_names], tar_voila_path_absolute)
 
   # Endereco sem a barra final, para juntar com as rotas

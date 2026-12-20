@@ -25,10 +25,10 @@ library(targets)
 library(voilatargets)
 
 tar_voila_config_set(
-  store = tar_config_get("store"),
-  log_file = "/dados/logs/vendas.log",
-  telemetry_dir = "/dados/telemetria",
-  crew_log_dir = "/dados/logs/crew",
+  tar_voila_targets_store = tar_config_get("store"),
+  tar_voila_targets_crew_log_dir = "/dados/logs/crew",
+  tar_voila_logger_file = "/dados/logs/vendas.log",
+  tar_voila_autometric_dir = "/dados/telemetria",
   run = "20261220T080000",
   pipeline = "vendas",
   detail = "loja 12"

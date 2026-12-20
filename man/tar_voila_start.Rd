@@ -53,7 +53,7 @@ e o pipeline segue:
 \examples{
 \dontrun{
 tar_voila_config_set(
-  store = targets::tar_config_get("store"),
+  tar_voila_targets_store = targets::tar_config_get("store"),
   run = "20261220T080000",
   pipeline = "vendas"
 )
