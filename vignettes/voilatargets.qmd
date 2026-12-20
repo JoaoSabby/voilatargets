@@ -24,7 +24,7 @@ pipeline: monta o plano de passos, garante o servidor e sobe um agente. O agente
 outro processo, que lê o que o pipeline já grava em disco e envia ao servidor.
 
 ::: {.callout-important}
-## Situação da versão 0.1.0
+## Situação da versão 0.2.0
 
 O pacote traz o Voilà 1.1.0. A API de entrada (`/v1/`) e o comando `voila agent`
 chegam no Voilà 1.2.0. Até lá, `tar_voila_start()` avisa que não há monitor e o
