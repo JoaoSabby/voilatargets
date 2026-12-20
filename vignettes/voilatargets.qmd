@@ -103,9 +103,12 @@ tar_make(store = "_targets_clientes")
 
 | Parâmetro | Para que serve | Onde aparece no Voilà |
 | :--- | :--- | :--- |
-| `run` | Junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
+| `run` | ID de agrupamento: junta as unidades de uma mesma execução | Pasta do histórico e lista de processados |
 | `pipeline` | Diz qual pipeline ou unidade está rodando | Título no topo da página e lista de processados |
 | `detail` | Diferencia unidades com o mesmo `pipeline` | Ao lado do título e na lista de processados |
+
+`pipeline` e `detail` aceitam até 30 caracteres cada, para o topo da página caber em uma
+tela de 1280 pixels de largura.
 
 O histórico guarda um arquivo por unidade, em `<run>/<pipeline>_<detail>.json`. Repetir
 os três valores substitui o registro anterior.

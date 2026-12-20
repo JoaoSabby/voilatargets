@@ -57,17 +57,16 @@
 #' @param tar_voila_autometric_dir Pasta informada em
 #'   `crew::crew_options_metrics(path)`, com os arquivos do `autometric`. `NULL`
 #'   (padrão) desliga a fonte.
-#' @param run Identificação da execução, em geral a data e a hora do início. Serve
-#'   para juntar as unidades de uma mesma execução: cada `run` é uma pasta no
-#'   histórico do Voilà e aparece na lista de pipelines já processados. Use um valor
-#'   novo a cada execução e repita-o nas unidades dela. Obrigatório na primeira
-#'   chamada.
-#' @param pipeline Nome do pipeline ou da unidade. É o título no topo da página do
-#'   Voilà, aparece na lista de processados e começa o nome do arquivo do histórico.
-#'   Obrigatório na primeira chamada.
-#' @param detail Texto livre que diferencia unidades com o mesmo `pipeline`, como a
-#'   loja ou a tabela. Aparece ao lado do título e na lista de processados e
-#'   completa o nome do arquivo do histórico. O padrão é vazio.
+#' @param run ID de agrupamento: todas as unidades com o mesmo `run` pertencem à
+#'   mesma execução. No Voilà, cada `run` é uma pasta do histórico e aparece na lista
+#'   de pipelines já processados. Use um valor novo a cada execução, em geral a data e
+#'   a hora do início, e repita-o nas unidades dela. Obrigatório na primeira chamada.
+#' @param pipeline Nome do pipeline ou da unidade, com até 30 caracteres. É o título
+#'   no topo da página do Voilà, aparece na lista de processados e começa o nome do
+#'   arquivo do histórico. Obrigatório na primeira chamada.
+#' @param detail Texto livre, com até 30 caracteres, que diferencia unidades com o
+#'   mesmo `pipeline`, como a loja ou a tabela. Aparece ao lado do título e na lista
+#'   de processados e completa o nome do arquivo do histórico. O padrão é vazio.
 #' @param phases Lista nomeada: cada item é uma fase, com os nomes dos targets
 #'   dela. O padrão é `list()`, sem fases.
 #' @param url Endereço do servidor, com `http://` ou `https://`. O padrão vem da

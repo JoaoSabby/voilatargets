@@ -62,3 +62,15 @@ test_that("server = rstudio para fora do RStudio", {
   local_mocked_bindings(tar_voila_is_rstudio = function() TRUE)
   expect_equal(local_config(server = "rstudio")@server, "rstudio")
 })
+
+test_that("pipeline e detail aceitam ate 30 caracteres, com ou sem acento", {
+  local_voila()
+  text_limit <- strrep("\u00e3", 30L)
+  config <- local_config(detail = text_limit)
+  config <- tar_voila_config_set(pipeline = text_limit)
+  expect_equal(c(config@pipeline, config@detail), c(text_limit, text_limit))
+  expect_snapshot(
+    error = TRUE,
+    tar_voila_config_set(pipeline = strrep("a", 31L), detail = strrep("b", 31L))
+  )
+})

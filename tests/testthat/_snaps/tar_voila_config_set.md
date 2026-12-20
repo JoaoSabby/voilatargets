@@ -9,7 +9,7 @@
       ! <voilatargets::tar_voila_config> object is invalid:
       - `tar_voila_targets_store` deve ser um caminho, e a pasta acima dele deve existir
       - `run` deve ser um texto preenchido
-      - `pipeline` deve ser um texto preenchido
+      - `pipeline` deve ser um texto preenchido, com até 30 caracteres
 
 ---
 
@@ -62,4 +62,16 @@
     Condition
       Error in `tar_voila_config_set()`:
       ! `server = "rstudio"` exige o RStudio e o pacote rstudioapi.
+
+# pipeline e detail aceitam ate 30 caracteres, com ou sem acento
+
+    Code
+      tar_voila_config_set(pipeline = strrep("a", 31L), detail = strrep("b", 31L))
+    Condition
+      Error in `tar_voila_config_set()`:
+      ! A configuração do Voilà é inválida.
+      Caused by error:
+      ! <voilatargets::tar_voila_config> object is invalid:
+      - `pipeline` deve ser um texto preenchido, com até 30 caracteres
+      - `detail` deve ser um texto com até 30 caracteres
 

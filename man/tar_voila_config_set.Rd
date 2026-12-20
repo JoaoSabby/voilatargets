@@ -32,19 +32,18 @@ tar_voila_config_set(
 \code{crew::crew_options_metrics(path)}, com os arquivos do \code{autometric}. \code{NULL}
 (padrão) desliga a fonte.}
 
-\item{run}{Identificação da execução, em geral a data e a hora do início. Serve
-para juntar as unidades de uma mesma execução: cada \code{run} é uma pasta no
-histórico do Voilà e aparece na lista de pipelines já processados. Use um valor
-novo a cada execução e repita-o nas unidades dela. Obrigatório na primeira
-chamada.}
+\item{run}{ID de agrupamento: todas as unidades com o mesmo \code{run} pertencem à
+mesma execução. No Voilà, cada \code{run} é uma pasta do histórico e aparece na lista
+de pipelines já processados. Use um valor novo a cada execução, em geral a data e
+a hora do início, e repita-o nas unidades dela. Obrigatório na primeira chamada.}
 
-\item{pipeline}{Nome do pipeline ou da unidade. É o título no topo da página do
-Voilà, aparece na lista de processados e começa o nome do arquivo do histórico.
-Obrigatório na primeira chamada.}
+\item{pipeline}{Nome do pipeline ou da unidade, com até 30 caracteres. É o título
+no topo da página do Voilà, aparece na lista de processados e começa o nome do
+arquivo do histórico. Obrigatório na primeira chamada.}
 
-\item{detail}{Texto livre que diferencia unidades com o mesmo \code{pipeline}, como a
-loja ou a tabela. Aparece ao lado do título e na lista de processados e
-completa o nome do arquivo do histórico. O padrão é vazio.}
+\item{detail}{Texto livre, com até 30 caracteres, que diferencia unidades com o
+mesmo \code{pipeline}, como a loja ou a tabela. Aparece ao lado do título e na lista
+de processados e completa o nome do arquivo do histórico. O padrão é vazio.}
 
 \item{phases}{Lista nomeada: cada item é uma fase, com os nomes dos targets
 dela. O padrão é \code{list()}, sem fases.}
