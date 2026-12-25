@@ -1,3 +1,12 @@
+# voilatargets 0.3.0
+
+* `tar_voila_start()` grava o `.gitignore` em um store novo. Antes, o `targets` achava a
+  pasta já criada e não o gravava, e um `git add` podia levar os dados do pipeline.
+* `tar_voila_start()` avisa quando o painel local no ar é de outra versão do Voilà, como
+  acontece depois de atualizar o pacote.
+* O log do servidor local (`voila.log`) não é mais apagado a cada subida. O pacote passa a
+  pedir o `processx` 3.9.0 ou mais novo.
+
 # voilatargets 0.2.1
 
 * Traz o Voilà 1.2.0, com a API de entrada (`/v1/`) e o comando `voila agent`:

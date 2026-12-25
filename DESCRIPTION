@@ -1,6 +1,6 @@
 Package: voilatargets
 Title: Acompanhar Pipelines 'targets' no Painel 'Voilà'
-Version: 0.2.1
+Version: 0.3.0
 Authors@R: 
     person("Joao B. G.", "de Brito", , "joao@sabby.com.br", role = c("aut", "cre", "cph"))
 Description: Liga a execução de um pipeline do pacote 'targets' ao painel
@@ -19,7 +19,7 @@ Imports:
     cli,
     curl,
     jsonlite,
-    processx,
+    processx (>= 3.9.0),
     rlang (>= 1.1.0),
     S7 (>= 0.2.0),
     targets (>= 1.7.0),
