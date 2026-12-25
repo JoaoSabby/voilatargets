@@ -38,11 +38,11 @@ tar_voila_server_launch <- function(config) {
     return(invisible(TRUE))
   }
 
-  ## Processo a parte, que continua depois do fim da sessao do R
+  ## Processo a parte, que continua depois do fim da sessao do R; o log anterior e mantido
   process$new(
     command = tar_voila_binary(),
     args = c("serve", "-config", file_config),
-    stdout = file.path(path_log, "voila.log"),
+    stdout = paste0(">>", file.path(path_log, "voila.log")),
     stderr = "2>&1",
     cleanup = FALSE
   )

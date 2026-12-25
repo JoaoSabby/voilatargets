@@ -250,4 +250,5 @@ Qualquer falha do painel deixa o pipeline seguir.
 | Pipeline que não pode ser lido | `tar_voila_start()` para com o erro do `_targets.R` |
 | Servidor fora do ar | Aviso no console; o agente envia quando ele voltar |
 | Credencial recusada ou servidor sem `v1` | Aviso no console; o pipeline roda sem monitor |
+| Painel local de outra versão do Voilà | Aviso no console com as duas versões; o acompanhamento segue |
 | Agente que termina ao subir | Aviso com o caminho do `agent.log`; o pipeline roda sem monitor |

@@ -55,3 +55,30 @@ test_that("servidor que recusa ou agente que cai nao interrompem", {
   expect_null(page_url)
   expect_null(voila_state$session)
 })
+
+test_that("um store novo recebe o .gitignore do targets, e um store existente nao muda", {
+  local_voila()
+  local_binary("exit 0")
+  path_project <- withr::local_tempdir()
+  path_store <- file.path(path_project, "_targets")
+  config <- tar_voila_config_set(
+    tar_voila_targets_store = path_store,
+    tar_voila_run_id = "r1",
+    tar_voila_pipeline_name = "vendas"
+  )
+  tar_voila_agent_start(config, example_plan())$wait()
+
+  # Mesmas regras que o targets grava em um store criado por ele
+  withr::local_dir(withr::local_tempdir())
+  targets::tar_script(list(targets::tar_target(a, 1)), ask = FALSE)
+  targets::tar_make(reporter = "silent")
+  read_rules <- function(path) {
+    rules <- readLines(file.path(path, ".gitignore"))
+    rules[!startsWith(rules, "#")]
+  }
+  expect_equal(read_rules(path_store), read_rules("_targets"))
+
+  unlink(file.path(path_store, ".gitignore"))
+  tar_voila_agent_start(config, example_plan())$wait()
+  expect_false(file.exists(file.path(path_store, ".gitignore")))
+})

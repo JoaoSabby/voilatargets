@@ -15,3 +15,19 @@ test_that("o servidor sobe com o host e a porta do endereco", {
   expect_equal(server_config$host, "localhost")
   expect_equal(server_config$port, 9123L)
 })
+
+test_that("subir de novo mantem o log anterior do servidor", {
+  local_voila()
+  local_binary("echo subiu")
+  config <- local_config()
+  file_log <- file.path(tools::R_user_dir("voilatargets", "data"), "log", "voila.log")
+  count_lines <- function() if (file.exists(file_log)) length(readLines(file_log)) else 0L
+  lapply(1:2, function(launch) {
+    tar_voila_server_launch(config)
+    Find(x = seq_len(50L), f = function(attempt) {
+      Sys.sleep(0.1)
+      count_lines() >= launch
+    })
+  })
+  expect_equal(readLines(file_log), c("subiu", "subiu"))
+})

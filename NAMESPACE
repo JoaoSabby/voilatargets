@@ -24,6 +24,7 @@ importFrom(cli,
   cli_abort,
   cli_alert_danger,
   cli_alert_success,
+  cli_alert_warning,
   cli_bullets,
   cli_dl,
   cli_rule
@@ -57,5 +58,8 @@ importFrom(rlang,
   is_string,
   try_fetch
 )
-importFrom(utils,browseURL)
+importFrom(utils,
+  browseURL,
+  packageDescription
+)
 importFrom(uuid,UUIDgenerate)

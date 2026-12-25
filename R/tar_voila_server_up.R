@@ -3,13 +3,15 @@
 #'   espera até 10 segundos. Servidor de outra máquina nunca é iniciado.
 #' @details Servidor sem resposta não impede o acompanhamento: o agente guarda os registros
 #'   na fila e envia quando ele voltar. Credencial recusada ou protocolo sem `v1` impedem.
-#'   Com o servidor pronto, mostra e abre a página. Chama `tar_voila_server_get()`,
+#'   Com o servidor pronto, mostra e abre a página, e avisa quando o painel
+#'   local é de outra versão do Voilà. Chama `tar_voila_server_get()`,
 #'   `tar_voila_server_launch()` e `tar_voila_page_open()`.
 #' @param config Objeto `tar_voila_config`.
 #' @param page_url Endereço da página, de `tar_voila_page_url()`.
 #' @returns `TRUE` quando o agente pode ser iniciado; `FALSE` quando o servidor recusa.
-#' @importFrom cli cli_alert_success cli_alert_danger
+#' @importFrom cli cli_alert_success cli_alert_danger cli_alert_warning
 #' @importFrom rlang %||%
+#' @importFrom utils packageDescription
 #' @noRd
 tar_voila_server_up <- function(config, page_url) {
   ## Confere se ja ha um servidor no endereco
@@ -45,8 +47,25 @@ tar_voila_server_up <- function(config, page_url) {
     return(FALSE)
   }
 
-  ## Servidor pronto: mostra e abre a pagina
+  ## Servidor pronto: mostra o endereco
   cli_alert_success("Voil\u00e0 em {.url {page_url}}")
+
+  # Painel local que ficou no ar depois de uma atualizacao do pacote
+  server_version <- health$body$VERSION
+  package_version <- packageDescription("voilatargets")[["Config/voila/version"]]
+  is_outdated <- tar_voila_is_local(config@url) &&
+    !is.null(server_version) &&
+    !identical(server_version, package_version)
+  if (is_outdated) {
+    cli_alert_warning(
+      "O painel no ar \u00e9 o Voil\u00e0 {server_version}, e o pacote traz o {package_version}."
+    )
+    cli_alert_warning(
+      "Para trocar, encerre o processo {.code voila serve} e chame {.fn tar_voila_start} de novo."
+    )
+  }
+
+  ## Abre a pagina
   tar_voila_page_open(config)
   return(TRUE)
 }

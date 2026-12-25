@@ -52,3 +52,16 @@ test_that("credencial recusada ou protocolo sem v1 impedem o agente", {
   expect_snapshot(is_ready <- tar_voila_server_up(local_config(), "http://ludu:8787/p/abc/"))
   expect_equal(is_ready, FALSE)
 })
+
+test_that("painel local de outra versao gera aviso e nao impede o agente", {
+  local_voila()
+  local_health(list(status = 200L, body = list(PROTOCOLS = "v1", VERSION = "0.0.1"), reason = NULL))
+  expect_message(is_ready <- tar_voila_server_up(local_config(), "http://x/"), "0.0.1")
+  expect_equal(is_ready, TRUE)
+  version <- utils::packageDescription("voilatargets")[["Config/voila/version"]]
+  local_health(list(status = 200L, body = list(PROTOCOLS = "v1", VERSION = version), reason = NULL))
+  expect_no_message(
+    tar_voila_server_up(local_config(), "http://x/"),
+    message = "encerre"
+  )
+})
