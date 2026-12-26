@@ -45,5 +45,5 @@ agente antes do fim.
 ## Atualizar o Voilà que vai no pacote
 
 ```bash
-tools/update_voila.sh v1.2.0 ../voila
+tools/update_voila.sh v1.2.1 ../voila
 ```

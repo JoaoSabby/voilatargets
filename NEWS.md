@@ -1,3 +1,10 @@
+# voilatargets 0.4.0
+
+* Traz o Voilà 1.2.1. No fuso do Brasil, o log e a telemetria voltam a chegar ao painel: o
+  Voilà 1.2.0 lia em hora local o início do `tar_make()`, que o `targets` grava em UTC.
+* As horas da página seguem o fuso do ambiente (`TZ`), e o histórico guarda os últimos
+  registros da execução.
+
 # voilatargets 0.3.0
 
 * `tar_voila_start()` grava o `.gitignore` em um store novo. Antes, o `targets` achava a
